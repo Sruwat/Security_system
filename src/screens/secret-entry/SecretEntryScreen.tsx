@@ -37,7 +37,7 @@ function OptionCard(props: {
   subtitle: string;
   selected: boolean;
   onPress: () => void;
-  palette: typeof figmaPalette.dark;
+  palette: (typeof figmaPalette)[keyof typeof figmaPalette];
 }) {
   return (
     <Pressable
@@ -64,7 +64,7 @@ function OptionCard(props: {
 export function SecretEntryScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'SecretEntry'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [secretAccessType, setSecretAccessType] = React.useState<SecretAccessType>('triple_tap');
   const [disguiseType, setDisguiseType] = React.useState<DisguiseType>('default');
   const [calculatorCode, setCalculatorCode] = React.useState('2468');
@@ -198,7 +198,7 @@ export function SecretEntryScreen() {
   }, [calculatorCode, calendarSecretDate, clockSecretValue, confirmCalculatorCode, disguiseType, featureFlow, gallerySecretConfig, navigation, secretAccessType]);
 
   return (
-    <FigmaPage variant="dark" style={styles.page}>
+    <FigmaPage variant="light" style={styles.page}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.progressRow}>
           <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
@@ -375,7 +375,7 @@ export function SecretEntryScreen() {
 
         <View style={styles.spacer} />
 
-        {stage === 'trigger' ? <FigmaActionButton variant="dark" label={loading ? 'Loading...' : onboardingComplete ? 'Save Smart Hide' : 'Continue'} onPress={() => void saveAndFinish()} /> : null}
+        {stage === 'trigger' ? <FigmaActionButton variant="light" label={loading ? 'Loading...' : onboardingComplete ? 'Save Smart Hide' : 'Continue'} onPress={() => void saveAndFinish()} /> : null}
       </ScrollView>
     </FigmaPage>
   );
@@ -383,7 +383,7 @@ export function SecretEntryScreen() {
 
 const styles = StyleSheet.create({
   page: {
-    backgroundColor: '#08111F',
+    backgroundColor: '#F8FAFC',
   },
   scrollContent: {
     paddingBottom: 24,
@@ -398,13 +398,13 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#223A63',
-    backgroundColor: '#111D33',
+    borderColor: '#E2E8F0',
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
   backButtonText: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 20,
     fontWeight: '800',
   },
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 4,
     borderRadius: 999,
-    backgroundColor: '#223A63',
+    backgroundColor: '#E2E8F0',
     overflow: 'hidden',
   },
   progressFill: {
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#4F8CFF',
   },
   progressLabel: {
-    color: '#9FB4D2',
+    color: '#64748B',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -435,8 +435,8 @@ const styles = StyleSheet.create({
     height: 110,
     borderRadius: 55,
     borderWidth: 1,
-    borderColor: '#3B82F6',
-    backgroundColor: '#10203B',
+    borderColor: '#BFDBFE',
+    backgroundColor: '#EFF6FF',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
   },
   heroTitleMain: {
     marginTop: 22,
-    color: '#F8FBFF',
+    color: '#0F172A',
     fontSize: 28,
     fontWeight: '900',
     lineHeight: 34,
@@ -458,10 +458,10 @@ const styles = StyleSheet.create({
   },
   greenHero: {
     borderColor: '#34D399',
-    backgroundColor: '#0C2B22',
+    backgroundColor: '#ECFDF5',
   },
   greenTitle: {
-    color: '#6EE7B7',
+    color: '#059669',
   },
   subtitle: {
     marginTop: 6,
@@ -484,8 +484,8 @@ const styles = StyleSheet.create({
     minHeight: 100,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: '#2B3150',
-    backgroundColor: '#111128',
+    borderColor: '#E2E8F0',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 20,
     paddingVertical: 18,
     flexDirection: 'row',
@@ -494,13 +494,13 @@ const styles = StyleSheet.create({
   },
   choiceCardActive: {
     borderColor: '#3B82F6',
-    backgroundColor: '#161B37',
+    backgroundColor: '#EFF6FF',
   },
   choiceGlyph: {
     fontSize: 28,
   },
   choiceArrow: {
-    color: '#818CF8',
+    color: '#64748B',
     fontSize: 32,
     lineHeight: 32,
     fontWeight: '300',

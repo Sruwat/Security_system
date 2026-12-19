@@ -35,7 +35,9 @@ android {
       signingConfig = signingConfigs.getByName("debug")
     }
     release {
+      // R8 resource shrinking breaks the asset-backed WebView on some OEM WebView builds.
       isMinifyEnabled = false
+      isShrinkResources = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       signingConfig = signingConfigs.getByName("debug")
     }
@@ -78,4 +80,15 @@ dependencies {
   implementation("com.facebook.react:react-android")
   implementation("com.facebook.react:hermes-android")
   implementation("androidx.biometric:biometric:1.1.0")
+}
+
+val syncVaultXPrototype by tasks.registering(Sync::class) {
+  from(file("../../HideLockApp")) {
+    include("index.html", "styles.css", "app.js")
+  }
+  into(file("src/main/assets/vaultx"))
+}
+
+tasks.named("preBuild") {
+  dependsOn(syncVaultXPrototype)
 }

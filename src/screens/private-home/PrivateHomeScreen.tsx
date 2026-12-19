@@ -52,7 +52,7 @@ function PermissionBanner(props: {
 
 function LauncherTile(props: {
   app: LaunchableApp;
-  palette: typeof figmaPalette.dark;
+  palette: typeof figmaPalette.light;
   width: number;
   onPress: () => void;
 }) {
@@ -90,7 +90,7 @@ function LauncherTile(props: {
 
 export function PrivateHomeScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const {width} = useWindowDimensions();
   const {drawerOpen, openDrawer, closeDrawer, drawerDestinations} = usePrimaryDrawer();
   const [apps, setApps] = React.useState<AppProtection[]>([]);
@@ -193,7 +193,7 @@ export function PrivateHomeScreen() {
 
   return (
     <FigmaRootLayout
-      variant="dark"
+      variant="light"
       title="VaultX"
       drawerTitle="VaultX"
       drawerOpen={drawerOpen}
@@ -202,7 +202,7 @@ export function PrivateHomeScreen() {
       drawerDestinations={drawerDestinations}
       bottomNav={
         <FigmaBottomNav
-          variant="dark"
+          variant="light"
           active="launcher"
           onLauncherPress={() => navigation.navigate('FeatureHub')}
           onDashboardPress={() => navigation.navigate('Vault')}

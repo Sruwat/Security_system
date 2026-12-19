@@ -14,7 +14,7 @@ const defaultSettings: AppSettings = {
   calendarSecretDate: '18',
   gallerySecretConfig: 'triple_tap_cover',
   defaultLockType: 'PIN',
-  theme: 'SYSTEM',
+  theme: 'LIGHT',
   secretEntryMethod: 'TRIPLE_TAP',
   primaryAuthMethod: 'PIN',
   bannerEnabled: true,

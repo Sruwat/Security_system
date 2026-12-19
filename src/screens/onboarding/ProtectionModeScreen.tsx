@@ -17,7 +17,7 @@ function ToggleCard(props: {
   subtitle: string;
   enabled: boolean;
   onPress: () => void;
-  palette: typeof figmaPalette.dark;
+  palette: typeof figmaPalette.light;
   accent?: string;
 }) {
   return (
@@ -47,7 +47,7 @@ function ToggleCard(props: {
 export function ProtectionModeScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'ProtectionMode'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const insets = useSafeAreaInsets();
   const [draft, setDraft] = React.useState<AppProtection>(() => normalizeProtection(buildProtectionPolicy(route.params.draft)));
   const [saving, setSaving] = React.useState(false);
@@ -122,7 +122,7 @@ export function ProtectionModeScreen() {
   const summary = describeProtection(draft);
 
   return (
-    <FigmaPage variant="dark" style={styles.page}>
+    <FigmaPage variant="light" style={styles.page}>
       <ScrollView contentContainerStyle={[styles.scrollContent, {paddingBottom: 24 + insets.bottom}]} showsVerticalScrollIndicator={false}>
         <View style={styles.progressRow}>
           <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
@@ -252,7 +252,7 @@ export function ProtectionModeScreen() {
 
         <View style={styles.footerActionWrap}>
           <FigmaActionButton
-            variant="dark"
+            variant="light"
             label={saving ? 'Saving...' : route.params.onboarding ? 'Save and continue' : 'Save protection'}
             onPress={() => void saveProtection()}
           />

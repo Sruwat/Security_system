@@ -10,11 +10,11 @@ type AppRemovedProps = NativeStackScreenProps<RootStackParamList, 'AppRemoved'>;
 export function AppRemovedScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<AppRemovedProps['route']>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const label = route.params.label;
 
   return (
-    <FigmaInnerLayout variant="dark" title="Protection Removed" onBackPress={() => navigation.goBack()}>
+    <FigmaInnerLayout variant="light" title="Protection Removed" onBackPress={() => navigation.goBack()}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <Text style={[styles.subtitle, {color: palette.textSecondary}]}>{label} is no longer in your protected apps list.</Text>
 
@@ -33,7 +33,7 @@ export function AppRemovedScreen() {
 
         <View style={styles.spacer} />
 
-        <FigmaActionButton variant="dark" label="Back to Manage Apps" onPress={() => navigation.reset({index: 0, routes: [{name: 'ManageApps'}]})} />
+        <FigmaActionButton variant="light" label="Back to Manage Apps" onPress={() => navigation.reset({index: 0, routes: [{name: 'ManageApps'}]})} />
       </ScrollView>
     </FigmaInnerLayout>
   );

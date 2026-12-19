@@ -16,7 +16,7 @@ function describeMode(mode: ProtectionMode): string {
 
 export function ManageAppsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const {drawerOpen, openDrawer, closeDrawer, drawerDestinations} = usePrimaryDrawer();
   const [apps, setApps] = React.useState<AppProtection[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -125,7 +125,7 @@ export function ManageAppsScreen() {
 
   return (
     <FigmaRootLayout
-      variant="dark"
+      variant="light"
       title="VaultX"
       drawerTitle="VaultX"
       drawerOpen={drawerOpen}
@@ -134,7 +134,7 @@ export function ManageAppsScreen() {
       drawerDestinations={drawerDestinations}
       bottomNav={
         <FigmaBottomNav
-          variant="dark"
+          variant="light"
           active="dashboard"
           onLauncherPress={() => navigation.navigate('FeatureHub')}
           onDashboardPress={() => navigation.navigate('Vault')}
@@ -146,7 +146,7 @@ export function ManageAppsScreen() {
         <Text style={[styles.heading, {color: palette.textPrimary}]}>Protected Apps</Text>
         <Text style={[styles.subtitle, {color: palette.textSecondary}]}>Tap any app to update its privacy.</Text>
 
-        <FigmaBanner screen="manage-apps" variant="dark" title="Banner ad" tone="surfaceElevated" />
+        <FigmaBanner screen="manage-apps" variant="light" title="Banner ad" tone="surfaceElevated" />
 
         {loading ? (
           <View style={[styles.emptyCard, {backgroundColor: palette.surface, borderColor: palette.border}]}>
@@ -205,7 +205,7 @@ export function ManageAppsScreen() {
 
         <FigmaBanner
           screen="manage-apps"
-          variant="dark"
+          variant="light"
           placement="native"
           title="Native advertisement"
           subtitle="Placed after functional content"

@@ -87,7 +87,10 @@ class ProtectionMetadataRepository(context: Context) {
     preferences.edit()
       .putString(KEY_PENDING_PACKAGE, packageName)
       .putLong(KEY_PENDING_CREATED_AT, System.currentTimeMillis())
-      .apply()
+      // Accessibility can emit a burst of window-content events in the same
+      // frame. Persist synchronously so every following event sees the active
+      // gate and cannot enqueue duplicate MainActivity launches.
+      .commit()
   }
 
   fun clearPendingAuthRequest() {

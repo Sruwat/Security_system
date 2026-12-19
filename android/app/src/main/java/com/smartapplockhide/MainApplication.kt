@@ -1,39 +1,11 @@
 package com.smartapplockhide
 
 import android.app.Application
-import com.facebook.react.PackageList
-import com.facebook.react.ReactApplication
-import com.facebook.react.ReactHost
-import com.facebook.react.ReactNativeHost
-import com.facebook.react.ReactPackage
-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
-import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
-import com.facebook.react.defaults.DefaultReactNativeHost
-import com.facebook.react.soloader.OpenSourceMergedSoMapping
-import com.facebook.soloader.SoLoader
-import com.smartapplockhide.bridge.SmartAppLockHideBridgePackage
 
-class MainApplication : Application(), ReactApplication {
-  override val reactNativeHost: ReactNativeHost = object : DefaultReactNativeHost(this) {
-    override fun getUseDeveloperSupport(): Boolean = BuildConfig.DEBUG
-
-    override fun getPackages(): List<ReactPackage> {
-      return PackageList(this).packages + SmartAppLockHideBridgePackage()
-    }
-
-    override fun getJSMainModuleName(): String = "index"
-
-    override fun getJSBundleFile(): String? = null
-  }
-
-  override val reactHost: ReactHost
-    get() = getDefaultReactHost(applicationContext, reactNativeHost)
-
-  override fun onCreate() {
-    super.onCreate()
-    SoLoader.init(this, OpenSourceMergedSoMapping)
-    if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
-      load()
-    }
-  }
-}
+/**
+ * VaultX is hosted by the native WebView in [MainActivity].  Keeping the
+ * generated ReactApplication bootstrap here loaded React Native, Hermes and
+ * SoLoader before the first frame even though no React view is ever mounted.
+ * A plain Application removes that redundant cold-start and memory cost.
+ */
+class MainApplication : Application()

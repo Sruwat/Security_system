@@ -6,6 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import com.smartapplockhide.MainActivity
 import com.smartapplockhide.security.NativeSessionRepository
@@ -17,6 +22,15 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
   private var lastForegroundPackage: String? = null
   private var lastInterceptionPackage: String? = null
   private var lastInterceptionAt: Long = 0L
+  private val foregroundHandler = Handler(Looper.getMainLooper())
+  private val foregroundPoll = object : Runnable {
+    override fun run() {
+      runCatching { latestUsageForegroundPackage() }
+        .getOrNull()
+        ?.let(::handleForegroundPackage)
+      foregroundHandler.postDelayed(this, USAGE_POLL_INTERVAL_MS)
+    }
+  }
 
   private val screenOffReceiver = object : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
@@ -36,6 +50,8 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
       @Suppress("DEPRECATION")
       registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
     }
+    foregroundHandler.removeCallbacks(foregroundPoll)
+    foregroundHandler.post(foregroundPoll)
   }
 
   override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -44,15 +60,23 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
     }
 
     if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
-      event.eventType != AccessibilityEvent.TYPE_WINDOWS_CHANGED
+      event.eventType != AccessibilityEvent.TYPE_WINDOWS_CHANGED &&
+      event.eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
     ) {
       return
     }
 
-    val packageName = event.packageName?.toString()?.takeIf { it.isNotBlank() } ?: return
-    if (shouldIgnorePackage(packageName)) {
-      return
-    }
+    // Some OEM builds (notably Realme/Oppo) emit TYPE_WINDOWS_CHANGED with a
+    // null package after an app transition. Fall back to the active window so
+    // foreground protection is not silently skipped.
+    val packageName = event.packageName?.toString()?.takeIf { it.isNotBlank() }
+      ?: rootInActiveWindow?.packageName?.toString()?.takeIf { it.isNotBlank() }
+      ?: return
+    handleForegroundPackage(packageName)
+  }
+
+  private fun handleForegroundPackage(packageName: String) {
+    if (shouldIgnorePackage(packageName)) return
 
     handleImmediateRelockOnPackageChange(packageName)
 
@@ -70,9 +94,16 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
 
     val now = System.currentTimeMillis()
     val pending = protectionMetadataRepository.getPendingAuthRequest()
-    if (pending?.packageName == packageName && now - pending.createdAt < 1500L) {
+    // Keep a single auth gate active until it explicitly succeeds or exits.
+    // A short timeout lets the protected task surface underneath the gate and
+    // caused a second AUTH_GATE intent, which could erase the WebView handoff
+    // state and send a successful unlock back to the VaultX dashboard.
+    if (pending?.packageName == packageName && now - pending.createdAt < PENDING_AUTH_STALE_MS) {
       lastForegroundPackage = packageName
       return
+    }
+    if (pending != null && now - pending.createdAt >= PENDING_AUTH_STALE_MS) {
+      protectionMetadataRepository.clearPendingAuthRequest()
     }
 
     if (lastInterceptionPackage == packageName && now - lastInterceptionAt < 1200L) {
@@ -94,11 +125,35 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
     )
   }
 
+  private fun latestUsageForegroundPackage(): String? {
+    val usage = getSystemService(UsageStatsManager::class.java) ?: return null
+    val now = System.currentTimeMillis()
+    val events = usage.queryEvents(now - USAGE_LOOKBACK_MS, now)
+    val event = UsageEvents.Event()
+    var latestPackage: String? = null
+    var latestAt = 0L
+    while (events.hasNextEvent()) {
+      events.getNextEvent(event)
+      val foreground = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        event.eventType == UsageEvents.Event.ACTIVITY_RESUMED
+      } else {
+        @Suppress("DEPRECATION")
+        event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+      }
+      if (foreground && event.timeStamp >= latestAt) {
+        latestAt = event.timeStamp
+        latestPackage = event.packageName
+      }
+    }
+    return latestPackage
+  }
+
   override fun onInterrupt() {
     // No-op.
   }
 
   override fun onDestroy() {
+    foregroundHandler.removeCallbacks(foregroundPoll)
     runCatching {
       unregisterReceiver(screenOffReceiver)
     }
@@ -133,5 +188,16 @@ class ForegroundProtectionAccessibilityService : AccessibilityService() {
     }
 
     return false
+  }
+
+  companion object {
+    private const val PENDING_AUTH_STALE_MS = 30_000L
+    // Accessibility events are the primary detector. UsageEvents is only a
+    // recovery path for OEMs that omit a window event; querying it every 350ms
+    // with a five-second window kept a low-end phone busy and made the WebView
+    // feel frozen while navigating. A lighter fallback still catches missed
+    // transitions without competing with the app UI.
+    private const val USAGE_POLL_INTERVAL_MS = 750L
+    private const val USAGE_LOOKBACK_MS = 2_500L
   }
 }
