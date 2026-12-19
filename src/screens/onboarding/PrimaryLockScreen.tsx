@@ -20,7 +20,7 @@ const lockOptions: Array<{route: CredentialRoute; title: string; subtitle: strin
 export function PrimaryLockScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'PrimaryLock'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [selectedRoute, setSelectedRoute] = React.useState<CredentialRoute>('PinSetup');
   const [featureFlow, setFeatureFlow] = React.useState<FeatureFlow>('APP_LOCK');
 
@@ -40,7 +40,7 @@ export function PrimaryLockScreen() {
   }, [featureFlow, navigation, selectedRoute]);
 
   return (
-    <FigmaPage variant="dark" style={styles.page}>
+    <FigmaPage variant="light" style={styles.page}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.progressRow}>
           <Pressable onPress={() => navigation.goBack()} style={[styles.backButton, {backgroundColor: palette.surface, borderColor: palette.border}]}>
@@ -56,7 +56,7 @@ export function PrimaryLockScreen() {
           <View style={styles.heroOrb}>
             <Text style={styles.heroGlyph}>L</Text>
           </View>
-          <Text style={[styles.title, {color: '#93C5FD'}]}>{featureFlow === 'LOCK_HIDE' ? 'Lock + Hide' : 'App Lock'}</Text>
+          <Text style={[styles.title, {color: '#E11D48'}]}>{featureFlow === 'LOCK_HIDE' ? 'Lock + Hide' : 'App Lock'}</Text>
           <Text style={[styles.subtitle, {color: palette.textSecondary}]}>Select your lock type</Text>
         </View>
 
@@ -70,13 +70,13 @@ export function PrimaryLockScreen() {
                 style={({pressed}) => [
                   styles.option,
                   {
-                    backgroundColor: selected ? '#172554' : palette.surface,
-                    borderColor: selected ? '#3B82F6' : palette.border,
+                    backgroundColor: selected ? '#FFF1F2' : palette.surface,
+                    borderColor: selected ? '#FB7185' : palette.border,
                     opacity: pressed ? 0.94 : 1,
                   },
                 ]}>
-                <View style={[styles.optionMarker, {backgroundColor: selected ? '#1E3A8A' : '#24234A'}]}>
-                  <Text style={[styles.optionMarkerText, {color: selected ? '#BFDBFE' : palette.textSecondary}]}>{option.marker}</Text>
+                <View style={[styles.optionMarker, {backgroundColor: selected ? '#FFE4E6' : '#F1F5F9'}]}>
+                  <Text style={[styles.optionMarkerText, {color: selected ? '#E11D48' : palette.textSecondary}]}>{option.marker}</Text>
                 </View>
                 <Text style={[styles.optionTitle, {color: palette.textPrimary}]}>{option.title}</Text>
                 <Text style={[styles.optionSubtitle, {color: palette.textSecondary}]}>{option.subtitle}</Text>
@@ -96,17 +96,17 @@ export function PrimaryLockScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: {backgroundColor: '#0A0F1D'},
+  page: {backgroundColor: '#F8FAFC'},
   content: {flexGrow: 1, paddingTop: 8, paddingBottom: 28},
   progressRow: {flexDirection: 'row', alignItems: 'center', gap: 12},
   backButton: {width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center'},
   backArrow: {fontSize: 22, lineHeight: 26, fontWeight: '700'},
   progressTrack: {flex: 1, height: 4, borderRadius: 2, overflow: 'hidden'},
-  progressFill: {width: '25%', height: '100%', borderRadius: 2, backgroundColor: '#3B82F6'},
+  progressFill: {width: '25%', height: '100%', borderRadius: 2, backgroundColor: '#FB7185'},
   stepLabel: {fontSize: 11, lineHeight: 14, fontWeight: '700'},
   hero: {alignItems: 'center', marginTop: 32},
-  heroOrb: {width: 80, height: 80, borderRadius: 40, borderWidth: 1, borderColor: '#2563EB', backgroundColor: '#10203B', alignItems: 'center', justifyContent: 'center'},
-  heroGlyph: {color: '#93C5FD', fontSize: 28, lineHeight: 32, fontWeight: '900'},
+  heroOrb: {width: 80, height: 80, borderRadius: 40, borderWidth: 1, borderColor: '#FECDD3', backgroundColor: '#FFF1F2', alignItems: 'center', justifyContent: 'center'},
+  heroGlyph: {color: '#E11D48', fontSize: 28, lineHeight: 32, fontWeight: '900'},
   title: {marginTop: 20, fontSize: 30, lineHeight: 36, fontWeight: '900', letterSpacing: -0.5},
   subtitle: {marginTop: 6, fontSize: 14, lineHeight: 19},
   grid: {marginTop: 28, flexDirection: 'row', flexWrap: 'wrap', gap: 12},
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   optionTitle: {marginTop: 12, fontSize: 15, lineHeight: 19, fontWeight: '800'},
   optionSubtitle: {marginTop: 4, fontSize: 11, lineHeight: 15, textAlign: 'center'},
   flex: {flex: 1, minHeight: 28},
-  continueButton: {minHeight: 56, borderRadius: 28, backgroundColor: '#2563EB', alignItems: 'center', justifyContent: 'center', flexDirection: 'row'},
+  continueButton: {minHeight: 56, borderRadius: 28, backgroundColor: '#E11D48', alignItems: 'center', justifyContent: 'center', flexDirection: 'row'},
   continueText: {color: '#FFFFFF', fontSize: 16, lineHeight: 20, fontWeight: '800'},
   continueArrow: {marginLeft: 10, color: '#FFFFFF', fontSize: 18, lineHeight: 21, fontWeight: '800'},
 });

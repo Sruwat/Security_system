@@ -23,7 +23,7 @@ function appInitials(label: string) {
 export function AddAppsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'AddApps'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const insets = useSafeAreaInsets();
   const [apps, setApps] = React.useState<LaunchableApp[]>([]);
   const [selectedPackageNames, setSelectedPackageNames] = React.useState<string[]>([]);
@@ -252,7 +252,7 @@ export function AddAppsScreen() {
   );
 
   return (
-    <FigmaPage variant="dark" style={styles.page}>
+    <FigmaPage variant="light" style={styles.page}>
       <View style={styles.fill}>
         {loading ? (
           <View style={[styles.stateBox, {backgroundColor: palette.surface, borderColor: palette.border}]}>
@@ -286,7 +286,7 @@ export function AddAppsScreen() {
 
         <View style={[styles.footerActionWrap, {paddingBottom: Math.max(insets.bottom, 18)}]}>
           <FigmaActionButton
-            variant="dark"
+            variant="light"
             label={saving ? 'Saving...' : `Continue with ${selectedPackageNames.length} app${selectedPackageNames.length === 1 ? '' : 's'}`}
             onPress={() => void continueNext()}
           />

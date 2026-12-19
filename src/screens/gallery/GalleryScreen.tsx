@@ -21,7 +21,7 @@ type AccessShortcut = {
 
 export function GalleryScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const {drawerOpen, openDrawer, closeDrawer, drawerDestinations} = usePrimaryDrawer();
   const [settingsType, setSettingsType] = React.useState<SecretAccessType>('triple_tap');
   const [hiddenCount, setHiddenCount] = React.useState(0);
@@ -146,7 +146,7 @@ export function GalleryScreen() {
 
   return (
     <FigmaRootLayout
-      variant="dark"
+      variant="light"
       title="How to Use"
       drawerTitle="VaultX"
       drawerOpen={drawerOpen}
@@ -157,7 +157,7 @@ export function GalleryScreen() {
       headerDotColor="#FBBF24"
       bottomNav={
         <FigmaBottomNav
-          variant="dark"
+          variant="light"
           active="access"
           onLauncherPress={() => navigation.navigate('FeatureHub')}
           onDashboardPress={() => navigation.navigate('Vault')}

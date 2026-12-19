@@ -8,7 +8,7 @@ import {launchCoordinator} from '../../services/launch/LaunchCoordinator';
 import {sessionManager} from '../../services/session/SessionManager';
 import type {RootStackParamList} from '../../navigation/routes';
 
-function TransitionGlyph(props: {palette: typeof figmaPalette.dark; accentLabel: string}) {
+function TransitionGlyph(props: {palette: typeof figmaPalette.light; accentLabel: string}) {
   return (
     <View style={styles.glyphShell}>
       <View style={[styles.glyphHalo, {backgroundColor: props.palette.accentSoft}]} />
@@ -21,7 +21,7 @@ function TransitionGlyph(props: {palette: typeof figmaPalette.dark; accentLabel:
 
 export function UnlockSuccessScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const pendingPackageName = launchCoordinator.getPendingLaunchPackageName();
   const activeSession = sessionManager.getState();
 
@@ -46,7 +46,7 @@ export function UnlockSuccessScreen() {
   }, [activeSession?.vaultUnlocked, navigation, pendingPackageName]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <View style={styles.fill}>
         <View style={styles.headerRow}>
           <Text style={[styles.time, {color: palette.textPrimary}]}>9:41</Text>
@@ -104,7 +104,7 @@ export function UnlockSuccessScreen() {
 
 export function RebootRestoredScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const pendingPackageName = launchCoordinator.getPendingLaunchPackageName();
   const pendingMode = launchCoordinator.getPendingLaunchMode();
   const activeSession = sessionManager.getState();
@@ -144,7 +144,7 @@ export function RebootRestoredScreen() {
   }, [continueNext]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <View style={styles.fill}>
         <View style={styles.headerRow}>
           <Text style={[styles.time, {color: palette.textPrimary}]}>9:41</Text>

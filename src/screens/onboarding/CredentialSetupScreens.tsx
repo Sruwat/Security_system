@@ -65,7 +65,7 @@ function CredentialSetupBase(props: {
 }) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'PasswordSetup' | 'PatternSetup'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [value, setValue] = React.useState('');
   const [confirmValue, setConfirmValue] = React.useState('');
   const [saving, setSaving] = React.useState(false);
@@ -117,7 +117,7 @@ function CredentialSetupBase(props: {
   }, [confirmValue, featureFlow, navigation, props.nextRoute, props.kind, value]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.topRow}>
           <Text style={[styles.time, {color: palette.textSecondary}]}>9:41</Text>
@@ -190,7 +190,7 @@ function CredentialSetupBase(props: {
 
         <View style={styles.spacer} />
 
-        <FigmaActionButton variant="dark" label={saving ? 'Saving...' : 'Save and continue'} onPress={() => void saveCredential()} />
+        <FigmaActionButton variant="light" label={saving ? 'Saving...' : 'Save and continue'} onPress={() => void saveCredential()} />
       </ScrollView>
     </FigmaPage>
   );
@@ -270,7 +270,7 @@ export function PinSetupScreen() {
   const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
   return (
-    <FigmaPage variant="dark" style={styles.pinPage}>
+    <FigmaPage variant="light" style={styles.pinPage}>
       <ScrollView contentContainerStyle={styles.pinScroll} showsVerticalScrollIndicator={false}>
         <View style={styles.pinProgressRow}>
           <Pressable onPress={() => (phase === 'confirm' ? setPhase('create') : navigation.goBack())} style={styles.pinBackButton}>
@@ -338,7 +338,7 @@ export function PasswordSetupScreen() {
 export function PatternSetupScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'PatternSetup'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [phase, setPhase] = React.useState<'create' | 'confirm'>('create');
   const [patternValues, setPatternValues] = React.useState<string[]>([]);
   const [confirmPatternValues, setConfirmPatternValues] = React.useState<string[]>([]);
@@ -396,7 +396,7 @@ export function PatternSetupScreen() {
   }, [confirmPatternValues, featureFlow, navigation, patternValues, phase]);
 
   return (
-    <FigmaPage variant="dark" style={styles.pinPage}>
+    <FigmaPage variant="light" style={styles.pinPage}>
       <ScrollView contentContainerStyle={styles.pinScroll} showsVerticalScrollIndicator={false}>
         <View style={styles.pinProgressRow}>
           <Pressable
@@ -490,7 +490,7 @@ export function PatternSetupScreen() {
 export function BiometricSetupScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'BiometricSetup'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [available, setAvailable] = React.useState<boolean | null>(null);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -535,7 +535,7 @@ export function BiometricSetupScreen() {
   }, [available, featureFlow, navigation]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.topRow}>
           <Text style={[styles.time, {color: palette.textSecondary}]}>9:41</Text>
@@ -590,7 +590,7 @@ export function BiometricSetupScreen() {
 
         <View style={styles.spacer} />
 
-        <FigmaActionButton variant="dark" label={saving ? 'Checking...' : available === false ? 'Continue without biometric' : 'Enable biometric'} onPress={() => void continueNext()} />
+        <FigmaActionButton variant="light" label={saving ? 'Checking...' : available === false ? 'Continue without biometric' : 'Enable biometric'} onPress={() => void continueNext()} />
       </ScrollView>
     </FigmaPage>
   );
@@ -599,7 +599,7 @@ export function BiometricSetupScreen() {
 export function ProtectionSavedScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'ProtectionSaved'>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [featureFlow, setFeatureFlow] = React.useState<FeatureFlow>('APP_LOCK');
 
   React.useEffect(() => {
@@ -612,7 +612,7 @@ export function ProtectionSavedScreen() {
   }, [route.params?.flow]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.topRow}>
           <Text style={[styles.time, {color: palette.textSecondary}]}>9:41</Text>
@@ -640,7 +640,7 @@ export function ProtectionSavedScreen() {
         <View style={styles.spacer} />
 
         <FigmaActionButton
-          variant="dark"
+          variant="light"
           label="Continue to app selection"
           onPress={() => {
             void (async () => {

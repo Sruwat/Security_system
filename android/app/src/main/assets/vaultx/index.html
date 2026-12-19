@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <title>VaultX — Smart App Lock &amp; Hide</title>
+  <meta name="description" content="VaultX: Military-grade privacy. Lock, hide, and protect your apps."/>
+  <link rel="stylesheet" href="styles.css?v=10"/>
+</head>
+<body class="light-theme">
+<div class="bg-decor bg-decor-1"></div>
+<div class="bg-decor bg-decor-2"></div>
+
+<div class="phone-frame">
+  <div class="phone-status-bar">
+    <span class="psb-time" id="psb-clock">9:41</span>
+    <div class="psb-icons">
+      <button class="theme-toggle-btn" id="btn-theme-toggle" title="Switch to Dark Obsidian Mode">🌙</button>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="0" y="4" width="3" height="8" rx="1" fill="currentColor" opacity=".4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="currentColor" opacity=".6"/><rect x="9" y="0.5" width="3" height="11.5" rx="1" fill="currentColor"/></svg>
+      <svg width="16" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity=".35"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4.5v3a1.5 1.5 0 000-3z" fill="currentColor" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div id="app">
+
+  <div class="screen" id="screen-secure-launcher">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div><div class="orb orb-feat-2"></div></div>
+    <header class="secure-launcher-header">
+      <button class="secure-launcher-back" id="btn-launcher-back" type="button" aria-label="Exit VaultX Home"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="tab-header-brand"><div class="tab-logo-dot"></div><span>VaultX Home</span></div>
+      <button class="vault-add-btn" id="btn-launcher-vault" type="button">Open Vault</button>
+    </header>
+    <div class="screen-body secure-launcher-body" id="secure-launcher-surface">
+      <div class="secure-launcher-copy"><strong>Your private launcher</strong><span id="secure-launcher-gesture-status">Hidden apps are removed from this Home screen.</span></div>
+      <label class="secure-launcher-search"><span aria-hidden="true">⌕</span><input id="secure-launcher-search" type="search" placeholder="Search apps" autocomplete="off" aria-label="Search launcher apps"/></label>
+      <div class="secure-launcher-grid" id="secure-launcher-grid" role="list"></div>
+      <div class="secure-launcher-empty" id="secure-launcher-empty" hidden><strong>No apps found</strong><span>Try a different search.</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ SPLASH ═══ -->
+  <div class="screen active" id="screen-splash">
+    <div class="splash-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="grid-overlay"></div></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <div class="logo-ring ring-3"></div><div class="logo-ring ring-2"></div><div class="logo-ring ring-1"></div>
+        <div class="logo-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M32 6 52 14v17c0 12.2-7.7 22.2-20 27-12.3-4.8-20-14.8-20-27V14L32 6Z" fill="#164c40" stroke="#67dfbd" stroke-width="2"/><rect x="23" y="29" width="18" height="15" rx="4" fill="#67dfbd"/><path d="M27 29v-5a5 5 0 0 1 10 0v5" stroke="#67dfbd" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="2" fill="#164c40"/></svg></div>
+        <span class="splash-orbit-icon splash-orbit-icon-a">✓</span>
+        <span class="splash-orbit-icon splash-orbit-icon-b">●</span>
+      </div>
+      <div class="splash-text">
+        <h1 class="splash-brand">VaultX</h1>
+        <p class="splash-tagline">Your privacy. One secure place.</p>
+      </div>
+      <div class="splash-visual-deck" aria-label="App lock, private vault and intruder protection">
+        <div class="splash-visual-card splash-visual-back"><span>••••</span></div>
+        <div class="splash-visual-card splash-visual-main">
+          <div class="visual-phone-top"><i></i><i></i><i></i></div>
+          <div class="visual-lock-mark"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="4" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor"/></svg></div>
+          <strong>Protected</strong>
+          <div class="visual-app-row"><span>✓</span><span>✓</span><span>✓</span></div>
+        </div>
+        <span class="visual-float-badge visual-float-left"><b>✓</b> Locked</span>
+        <span class="visual-float-badge visual-float-right"><b>●</b> Private</span>
+      </div>
+      <div class="splash-icon-strip">
+        <span><b>⌁</b>Lock</span><span><b>▣</b>Vault</span><span><b>◉</b>Alert</span>
+      </div>
+      <div class="onboard-gif-card launch-trust-card launch-trust-compact">
+        <div class="launch-trust-head"><span class="launch-trust-shield">✓</span><div><strong>Guided secure setup</strong><small>Two quick permission steps</small></div></div>
+        <div class="gif-anim-wrap launch-hidden-animation" id="gif-anim"></div>
+        <div class="gif-caption launch-hidden-animation">
+          <span class="gif-dot active" id="gif-dot-0"></span><span class="gif-dot" id="gif-dot-1"></span>
+          <span class="gif-dot" id="gif-dot-2"></span><span class="gif-dot" id="gif-dot-3"></span>
+        </div>
+        <p class="gif-label launch-hidden-animation" id="gif-label">App Lock Flow</p>
+      </div>
+      <button class="btn-primary btn-letsgo" id="btn-letsgo"><span>Set up VaultX</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="splash-fine">On-device protection</p>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD (Home Tab) ═══ -->
+  <div class="screen" id="screen-features">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div><div class="orb orb-feat-2"></div></div>
+    <div class="tab-header">
+      <div class="tab-header-brand"><div class="tab-logo-dot"></div><span>VaultX</span></div>
+      <button class="btn-settings-icon" id="btn-open-settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="screen-body feat-body">
+      <div class="dashboard-intro">
+        <span class="dashboard-eyebrow">Privacy dashboard</span>
+        <div><h1>Good to see you.</h1><p>Your private space is ready.</p></div>
+      </div>
+      <!-- Vault quick-access -->
+      <section class="protection-hero" aria-labelledby="protection-title">
+        <div class="protection-hero-top"><span class="protection-kicker">Device protection</span><span class="protection-live" id="protection-live-status"><i></i><b>Checking</b></span></div>
+        <div class="protection-hero-main">
+          <span class="protection-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.8 2.9 8.2 7 10 4.1-1.8 7-5.2 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h2 id="protection-title">Your apps, protected</h2><p id="vqc-count">No apps protected yet</p></div>
+        </div>
+      </section>
+      <div class="feat-intro"><h2 class="feat-title">App Lock</h2><p class="feat-desc">Private apps stay private.</p></div>
+      <section class="simple-lock-card">
+        <div class="simple-lock-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg></div><div class="simple-lock-copy"><strong id="simple-lock-title">Choose apps to protect</strong><span id="simple-lock-subtitle">One PIN. Fast, private access.</span></div>
+        <button class="btn-primary simple-lock-button" id="btn-simple-lock" type="button"><span>Lock apps</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </section>
+      <button class="permission-guide-card" id="btn-enable-protection" type="button"><span class="permission-guide-icon" id="home-permission-icon">!</span><span><strong id="home-permission-title">Enable app protection</strong><small id="home-permission-copy">One Android permission is required</small></span><span>›</span></button>
+      <section class="dashboard-tools" aria-label="Privacy tools">
+        <div class="dashboard-section-head"><div><span>Private tools</span><strong>More protection</strong></div><button id="btn-dashboard-advanced" type="button">View all</button></div>
+        <div class="dashboard-tool-grid">
+          <button class="dashboard-tool" id="btn-dashboard-app-lock" type="button"><span class="dashboard-tool-icon">🔒</span><strong>App Lock</strong><small>Choose apps to protect</small><i>›</i></button>
+          <button class="dashboard-tool dashboard-tool-vault" id="btn-dashboard-vault" type="button"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="2" stroke="currentColor" stroke-width="1.7"/></svg></span><strong>Media Vault</strong><small>Encrypted locally</small><i>›</i></button>
+          <button class="dashboard-tool" id="btn-dashboard-intruders" type="button"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8a3 3 0 0 1 3-3h2l1-2h4l1 2h2a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.7"/></svg></span><strong>Intruder Log</strong><small>Review attempts</small><i>›</i></button>
+          <button class="dashboard-tool" id="btn-dashboard-stealth" type="button"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m5 5 14 14" stroke="currentColor" stroke-width="1.7"/></svg></span><strong>Stealth Mode</strong><small>Disguise VaultX</small><i>›</i></button>
+          <button class="dashboard-tool" id="btn-dashboard-notifications" type="button"><span class="dashboard-tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0v4l2 3H4l2-3V9Z" stroke="currentColor" stroke-width="1.7"/><path d="M10 19h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><strong>Notifications</strong><small>Hide private previews</small><i>›</i></button>
+        </div>
+      </section>
+      <div class="feature-grid">
+        <button class="feat-card feat-card-blue" data-feature="app-hide" id="card-app-hide">
+          <div class="feat-card-glow"></div><div class="feat-card-number">01</div>
+          <div class="feat-card-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="url(#bg1)"/><path d="M24 32C28.42 32 32 28.42 32 24C32 19.58 28.42 16 24 16C19.58 16 16 19.58 16 24C16 28.42 19.58 32 24 32Z" stroke="#93c5fd" stroke-width="1.8"/><path d="M10 24C10 24 16 14 24 14C32 14 38 24 38 24C38 24 32 34 24 34C16 34 10 24 10 24Z" stroke="#60a5fa" stroke-width="1.8"/><line x1="14" y1="14" x2="34" y2="34" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/><defs><radialGradient id="bg1" cx="50%" cy="50%" r="50%"><stop stop-color="#0f1f3d"/><stop offset="1" stop-color="#1e3a5f"/></radialGradient></defs></svg></div>
+          <div class="feat-card-text"><h3>App Hide</h3><p>Disguise with a fake icon + secret entry</p></div>
+          <div class="feat-card-badge">Clock · Calendar · Calc</div>
+          <div class="feat-card-arrow"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </button>
+        <button class="feat-card feat-card-green" data-feature="smart-hide" id="card-smart-hide">
+          <div class="feat-card-glow"></div><div class="feat-card-number">02</div>
+          <div class="feat-card-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="url(#bg2)"/><path d="M24 16C20 16 16 20 16 24C20 24 24 20 24 16Z" fill="#86efac" opacity=".7"/><path d="M24 32C28 32 32 28 32 24C28 24 24 28 24 32Z" fill="#86efac" opacity=".7"/><circle cx="24" cy="24" r="3" fill="#34d399"/><defs><radialGradient id="bg2" cx="50%" cy="50%" r="50%"><stop stop-color="#0d2318"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs></svg></div>
+          <div class="feat-card-text"><h3>Smart Hide</h3><p>Gesture-triggered instant disappear</p></div>
+          <div class="feat-card-badge">Triple Tap · Shake · More</div>
+          <div class="feat-card-arrow"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </button>
+        <button class="feat-card feat-card-red" data-feature="app-lock" id="card-app-lock">
+          <div class="feat-card-glow"></div><div class="feat-card-number">03</div>
+          <div class="feat-card-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="url(#bg3)"/><rect x="16" y="22" width="16" height="13" rx="3" fill="url(#lg3)"/><path d="M19 22V18C19 15.24 21.69 13 24 13C26.31 13 29 15.24 29 18V22" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="28" r="2.5" fill="#fb7185"/><defs><radialGradient id="bg3" cx="50%" cy="50%" r="50%"><stop stop-color="#2a0f0f"/><stop offset="1" stop-color="#450a0a"/></radialGradient><linearGradient id="lg3" x1="16" y1="22" x2="32" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs></svg></div>
+          <div class="feat-card-text"><h3>App Lock</h3><p>Lock apps with PIN, password or pattern</p></div>
+          <div class="feat-card-badge">PIN · Pattern · Bio</div>
+          <div class="feat-card-arrow"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </button>
+        <button class="feat-card feat-card-purple" data-feature="lock-hide" id="card-lock-hide">
+          <div class="feat-card-glow"></div><div class="feat-card-number">04</div>
+          <div class="feat-card-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="url(#bg4)"/><path d="M24 12L34 17V25C34 31.08 29.65 36.74 24 38C18.35 36.74 14 31.08 14 25V17L24 12Z" fill="url(#sf4)" stroke="#a855f7" stroke-width="1.2"/><rect x="20" y="22" width="8" height="7" rx="1.5" fill="url(#lf4)"/><defs><radialGradient id="bg4" cx="50%" cy="50%" r="50%"><stop stop-color="#1a0d2e"/><stop offset="1" stop-color="#2e1065"/></radialGradient><linearGradient id="sf4" x1="14" y1="12" x2="34" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#4c1d95" stop-opacity=".8"/><stop offset="1" stop-color="#1a0d2e" stop-opacity=".8"/></linearGradient><linearGradient id="lf4" x1="20" y1="22" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg></div>
+          <div class="feat-card-text"><h3>Lock + Hide</h3><p>Ultimate protection — lock and hide combined</p></div>
+          <div class="feat-card-badge">Step 1→2 Combined</div>
+          <div class="feat-card-arrow"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </button>
+      </div>
+      <!-- Reserved for a future native banner. It stays collapsed until an ad SDK fills it. -->
+      <div class="ad-mount" id="ad-mount-home" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- ═══ VAULT HOME ═══ -->
+  <div class="screen" id="screen-vault-home">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div><div class="orb orb-feat-2"></div></div>
+    <div class="tab-header">
+      <div class="tab-header-brand"><div class="tab-logo-dot" style="background:#34d399"></div><span>My Vault</span></div>
+      <button class="vault-add-btn" id="btn-vault-add">+ Add</button>
+    </div>
+    <div class="screen-body vault-body">
+      <!-- Vault stats -->
+      <div class="vault-stats" id="vault-stats">
+        <div class="vs-item"><div class="vs-num" id="vs-locked">0</div><div class="vs-label">Locked</div></div>
+        <div class="vs-divider"></div>
+        <div class="vs-item"><div class="vs-num" id="vs-hidden">0</div><div class="vs-label">Hidden</div></div>
+        <div class="vs-divider"></div>
+        <div class="vs-item"><div class="vs-num" id="vs-total">0</div><div class="vs-label">Total</div></div>
+      </div>
+      <div class="vault-view-switch" role="tablist" aria-label="Vault content">
+        <button class="vault-view-tab active" id="vault-tab-apps" type="button" role="tab" aria-selected="true">Protected Apps</button>
+        <button class="vault-view-tab" id="vault-tab-media" type="button" role="tab" aria-selected="false">Encrypted Media</button>
+      </div>
+      <div class="vault-view-panel active" id="vault-panel-apps" role="tabpanel">
+        <div class="vault-empty" id="vault-empty">
+          <div class="ve-icon">🔐</div>
+          <div class="ve-title">No protected apps</div>
+          <div class="ve-desc">Add your first protected app from the Home tab</div>
+          <button class="btn-primary btn-indigo" id="btn-goto-home" style="width:100%;margin-top:8px"><span>Go to Home</span></button>
+        </div>
+        <div class="vault-app-list" id="vault-app-list"></div>
+      </div>
+      <div class="vault-view-panel" id="vault-panel-media" role="tabpanel" hidden>
+        <section class="media-vault-card" aria-label="Encrypted photo and video vault">
+          <div class="media-vault-head"><span><strong>🔐 Encrypted Media</strong><small>Photos and videos stay AES-encrypted on this device</small></span><button class="vault-add-btn" id="btn-import-media" type="button">+ Import</button></div>
+          <div class="media-vault-list" id="media-vault-list"><div class="media-vault-empty">No encrypted photos or videos yet</div></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ GUIDE ═══ -->
+  <div class="screen" id="screen-guide">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div></div>
+    <div class="tab-header">
+      <div class="tab-header-brand"><div class="tab-logo-dot" style="background:#fbbf24"></div><span>How to Use</span></div>
+    </div>
+    <div class="screen-body guide-body">
+
+      <!-- Section: Entry Methods -->
+      <div class="guide-section-label">🔑 Entry Methods</div>
+      <p class="guide-section-sub">How to unlock your disguised apps</p>
+
+      <div class="guide-card" id="gc-clock">
+        <div class="gc-head"><div class="gc-badge badge-blue">Clock 3× Tap</div><div class="gc-diff">🟡 Easy</div></div>
+        <div class="gc-anim clock-entry-anim">
+          <div class="cea-face">
+            <div class="cea-num cea-n9" id="cea-n9">9</div>
+            <div class="cea-num cea-n12">12</div>
+            <div class="cea-num cea-n3">3</div>
+            <div class="cea-num cea-n6">6</div>
+            <div class="cea-ripple" id="cea-ripple"></div>
+          </div>
+          <div class="cea-right">
+            <div class="cea-step" id="cea-s1">Tap "9" <span class="cea-badge">1×</span></div>
+            <div class="cea-step" id="cea-s2">Tap "9" <span class="cea-badge">2×</span></div>
+            <div class="cea-step cea-done" id="cea-s3">Tap "9" <span class="cea-badge">3× ✓</span></div>
+          </div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Open disguised app (e.g. Clock)</div><div class="gc-step">② Tap any number on the clock face</div><div class="gc-step">③ Tap the <strong>same number</strong> 2 more times — vault opens!</div></div>
+        <div class="gc-tip">💡 Tip: Choose a number that's meaningful but not obvious (e.g. your birth month)</div>
+      </div>
+
+      <div class="guide-card" id="gc-calendar">
+        <div class="gc-head"><div class="gc-badge badge-blue">Calendar 3× Tap</div><div class="gc-diff">🟡 Easy</div></div>
+        <div class="gc-anim cal-entry-anim">
+          <div class="calEa-grid">
+            <div class="calEa-cell">5</div><div class="calEa-cell">12</div>
+            <div class="calEa-cell calEa-target" id="calEa-t">17</div><div class="calEa-cell">24</div>
+          </div>
+          <div class="calEa-counter" id="calEa-cnt">0 / 3</div>
+          <div class="calEa-finger" id="calEa-f">👆</div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Open disguised app (e.g. Calendar)</div><div class="gc-step">② Find your secret date on the calendar</div><div class="gc-step">③ Tap it <strong>3 times</strong> — the vault opens!</div></div>
+        <div class="gc-tip">💡 Tip: Use a date that's easy for you to remember (anniversary, etc.)</div>
+      </div>
+
+      <div class="guide-card" id="gc-calc">
+        <div class="gc-head"><div class="gc-badge badge-blue">Calculator Code</div><div class="gc-diff">🟢 Easy</div></div>
+        <div class="gc-anim calc-entry-anim">
+          <div class="calcEa-display" id="calcEa-d">_</div>
+          <div class="calcEa-row">
+            <div class="calcEa-key" id="cek-1">1</div><div class="calcEa-key" id="cek-2">3</div>
+            <div class="calcEa-key" id="cek-3">3</div><div class="calcEa-key calcEa-eq" id="cek-eq">=</div>
+          </div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Open disguised app (Calculator)</div><div class="gc-step">② Type your secret code using the number keys</div><div class="gc-step">③ Tap <strong>=</strong> — vault opens instantly!</div></div>
+        <div class="gc-tip">💡 Tip: Use 4–8 digits. Avoid obvious codes like 1234</div>
+      </div>
+
+      <div class="guide-card" id="gc-pin">
+        <div class="gc-head"><div class="gc-badge badge-indigo">PIN Code</div><div class="gc-diff">🟢 Easy</div></div>
+        <div class="gc-anim pin-entry-anim">
+          <div class="pinEa-dots"><div class="pead" id="pead1"></div><div class="pead" id="pead2"></div><div class="pead" id="pead3"></div><div class="pead" id="pead4"></div></div>
+          <div class="pinEa-pad"><span class="pep" id="pep1">1</span><span class="pep" id="pep2">2</span><span class="pep" id="pep3">3</span><span class="pep" id="pep4">4</span></div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Open any locked app</div><div class="gc-step">② A PIN screen appears automatically</div><div class="gc-step">③ Enter your 4-digit PIN to unlock</div></div>
+        <div class="gc-tip">💡 Tip: Enable biometric fallback in Settings for faster access</div>
+      </div>
+
+      <!-- Section: Hide Gestures -->
+      <div class="guide-section-label" style="margin-top:20px">👻 Smart Hide Gestures</div>
+      <p class="guide-section-sub">Trigger instant app disappearance — choose one in the Smart Hide flow</p>
+
+      <div class="gesture-list">
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-orange">
+            <div class="gmc-anim shake-anim gr-anim"><div class="sha-phone" style="font-size:1rem">📱</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Shake Device</div>
+            <div class="gr-desc">Shake phone to hide instantly</div>
+          </div>
+          <div class="gr-badge gr-badge-orange">📳</div>
+        </div>
+
+        <div class="gesture-row gesture-row-active">
+          <div class="gr-icon-wrap gr-blue">
+            <div class="gmc-anim spread-anim gr-anim"><div class="spa-f spa-f1" style="font-size:.9rem">☝️</div><div class="spa-f spa-f2" style="font-size:.9rem">☝️</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Two-Finger Spread</div>
+            <div class="gr-desc">Spread two fingers on launcher</div>
+          </div>
+          <div class="gr-radio gr-radio-on"></div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-orange">
+            <div class="gmc-anim pinch-anim gr-anim"><div class="pia-f pia-f1" style="font-size:.9rem">☝️</div><div class="pia-f pia-f2" style="font-size:.9rem">☝️</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Pinch-In</div>
+            <div class="gr-desc">Pinch inward on home screen</div>
+          </div>
+          <div class="gr-radio"></div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-orange">
+            <div class="gmc-anim double-tap-anim gr-anim"><div class="dta-ring r1"></div><div class="dta-ring r2"></div><div class="dta-icon" style="font-size:.9rem">👆</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Double Tap Empty Area</div>
+            <div class="gr-desc">Double tap on empty home-screen</div>
+          </div>
+          <div class="gr-radio"></div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-orange">
+            <div class="gmc-anim longpress-anim gr-anim"><div class="lpa-fill"></div><div class="lpa-icon" style="font-size:1rem">🖐️</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Long Press Hidden Area</div>
+            <div class="gr-desc">Long press an empty home-screen area</div>
+          </div>
+          <div class="gr-radio"></div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-orange">
+            <div class="gmc-anim swipe3-anim gr-anim" style="flex-direction:column;gap:3px"><div class="s3a-line"></div><div class="s3a-line"></div><div class="s3a-line"></div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Three-Finger Swipe</div>
+            <div class="gr-desc">Swipe with 3 fingers in any direction</div>
+          </div>
+          <div class="gr-radio"></div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-yellow">
+            <div class="gmc-anim gr-anim shape-anim"><div class="sha-d sha-d1"></div><div class="sha-d sha-d2"></div><div class="sha-d sha-d3"></div><svg class="sha-line" viewBox="0 0 60 60"></svg></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Draw Secret Shape</div>
+            <div class="gr-desc">Draw a pattern to unlock vault</div>
+          </div>
+          <div class="gr-badge gr-badge-star">⭐</div>
+        </div>
+
+        <div class="gesture-row">
+          <div class="gr-icon-wrap gr-green">
+            <div class="gmc-anim triple-tap-anim gr-anim"><div class="tta-ring r1"></div><div class="tta-ring r2"></div><div class="tta-ring r3"></div><div class="tta-icon" style="font-size:.9rem">👆</div></div>
+          </div>
+          <div class="gr-body">
+            <div class="gr-name">Triple Tap</div>
+            <div class="gr-desc">Tap screen 3× rapidly anywhere</div>
+          </div>
+          <div class="gr-radio"></div>
+        </div>
+
+      </div>
+
+      <div class="gesture-tip-card">
+        <div class="gtc-icon">💡</div>
+        <div class="gtc-text">
+          <strong>How to activate</strong>
+          <span>Go to <em>Smart Hide</em> → select a gesture → confirm it once → it activates on your home screen</span>
+        </div>
+      </div>
+
+      <!-- Section: Lock Types -->
+      <div class="guide-section-label" style="margin-top:20px">🔒 App Lock Types</div>
+      <p class="guide-section-sub">Authentication methods for App Lock</p>
+
+      <div class="guide-card">
+        <div class="gc-head"><div class="gc-badge badge-red">Pattern Lock</div><div class="gc-diff">🟡 Medium</div></div>
+        <div class="gc-anim pattern-guide-big">
+          <div class="pgb-dots" id="pgb-dots">
+            <div class="pgb-d" id="pgbd-1"></div><div class="pgb-d" id="pgbd-2"></div><div class="pgb-d" id="pgbd-3"></div>
+            <div class="pgb-d" id="pgbd-4"></div><div class="pgb-d" id="pgbd-5"></div><div class="pgb-d" id="pgbd-6"></div>
+            <div class="pgb-d" id="pgbd-7"></div><div class="pgb-d" id="pgbd-8"></div><div class="pgb-d" id="pgbd-9"></div>
+          </div>
+          <svg class="pgb-svg" id="pgb-svg" viewBox="0 0 90 90"></svg>
+          <div class="pgb-finger" id="pgb-finger">☝️</div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Go to App Lock → Select Pattern</div><div class="gc-step">② Connect at least 4 dots in any order</div><div class="gc-step">③ Repeat the same pattern to confirm</div></div>
+      </div>
+
+      <div class="guide-card">
+        <div class="gc-head"><div class="gc-badge badge-red">Biometric</div><div class="gc-diff">🟢 Easiest</div></div>
+        <div class="gc-anim bio-guide-big">
+          <div class="bgb-rings"><div class="bgb-r bgb-r1"></div><div class="bgb-r bgb-r2"></div><div class="bgb-r bgb-r3"></div></div>
+          <div class="bgb-icon">👆</div>
+          <div class="bgb-bar"><div class="bgb-fill" id="bgb-fill"></div></div>
+          <div class="bgb-status" id="bgb-status">Place finger…</div>
+        </div>
+        <div class="gc-steps"><div class="gc-step">① Go to App Lock → Select Biometric</div><div class="gc-step">② Place finger on sensor to register</div><div class="gc-step">③ Lift &amp; repeat 3× for reliable recognition</div></div>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS ═══ -->
+  <div class="screen" id="screen-settings">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div></div>
+    <div class="tab-header">
+      <div class="tab-header-brand"><div class="tab-logo-dot" style="background:#7c6dfa"></div><span>Settings</span></div>
+    </div>
+    <div class="screen-body settings-body">
+      <section class="security-center" aria-labelledby="security-center-title">
+        <div class="security-center-head">
+          <div>
+            <span class="security-eyebrow">Protection status</span>
+            <h2 id="security-center-title">Security Center</h2>
+          </div>
+          <div class="security-score" id="security-score"><strong>--</strong><span>ready</span></div>
+        </div>
+        <p class="security-center-copy" id="security-center-copy">Checking the Android protection services used by VaultX...</p>
+        <div class="security-checks">
+          <button class="security-check" id="btn-check-accessibility" type="button"><span class="security-check-icon" id="status-accessibility">○</span><span><strong>App detection</strong><small>Accessibility service</small></span></button>
+          <button class="security-check" id="btn-check-usage" type="button"><span class="security-check-icon" id="status-usage">○</span><span><strong>Usage access</strong><small>Detection fallback</small></span></button>
+          <button class="security-check" id="btn-check-battery" type="button"><span class="security-check-icon" id="status-battery">○</span><span><strong>Stay active</strong><small>Battery optimization</small></span></button>
+        </div>
+      </section>
+
+      <button class="advanced-settings-card" id="btn-open-advanced" type="button">
+        <span class="advanced-settings-icon">⚙</span>
+        <span><strong>Advanced Security</strong><small>Vault, biometrics, intruder and smart privacy tools</small></span>
+        <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <button class="advanced-settings-card help-settings-card" id="btn-open-help" type="button">
+        <span class="advanced-settings-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9a2.3 2.3 0 1 1 3.1 2.2c-.9.4-1.2.9-1.2 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></span>
+        <span><strong>Help &amp; setup guide</strong><small>Permissions, lock methods and troubleshooting</small></span><span class="settings-chevron">›</span>
+      </button>
+
+      <!-- 🎨 Appearance & Themes -->
+      <div class="settings-section">
+        <div class="settings-section-title">🎨 Appearance &amp; Themes</div>
+        <div class="settings-group">
+          <div class="settings-row" id="row-theme-select">
+            <div><strong>Theme Mode</strong><span style="display:block;font-size:.65rem;color:var(--text-3)">Choose light or dark visual style</span></div>
+            <select class="settings-select" id="s-theme-mode">
+              <option value="system" selected>📱 Use phone system theme</option>
+              <option value="light">☀️ Porcelain Light (Comfort Light)</option>
+              <option value="dark">🌙 Dark Obsidian (Modern Cyber)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+    </div>
+  </div>
+
+  <!-- ═══ ADVANCED SETTINGS ═══ -->
+  <div class="screen" id="screen-advanced-settings">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div><div class="orb orb-feat-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back" id="btn-advanced-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-logo-small"><span>Advanced Security</span></div>
+      <div style="width:38px"></div>
+    </div>
+    <div class="screen-body advanced-body">
+      <div class="advanced-hero">
+        <div class="advanced-hero-icon">⚙</div>
+        <span class="security-eyebrow">Hardened controls</span>
+        <h2>More protection, when you need it</h2>
+        <p>Optional security tools stay here so everyday App Lock remains simple.</p>
+      </div>
+      <div class="settings-section advanced-live-controls" aria-label="Advanced privacy settings">
+        <div class="settings-section-title">Private notifications</div>
+        <div class="settings-group">
+          <label class="settings-row"><span><strong>Hide protected-app notifications</strong><small class="settings-hint">Removes notifications posted by apps currently protected in VaultX</small></span><label class="toggle"><input type="checkbox" id="s-hide-notifications"/><span class="toggle-slider"></span></label></label>
+          <button class="settings-row detail-action-row" id="btn-notification-access" type="button"><span><strong>Notification access</strong><small class="settings-hint" id="notification-access-copy">Required for notification privacy</small></span><span class="status-chip" id="status-notification-access">Check</span></button>
+        </div>
+      </div>
+      <div class="settings-section"><div class="settings-section-title">Smart tools</div>
+        <div class="settings-group smart-feature-links">
+          <button class="settings-row detail-action-row" id="btn-smart-hide-feature"><span><strong>Hide &amp; Disguise</strong><small class="settings-hint">Change VaultX launcher identity and secret entry</small></span><span>›</span></button>
+          <button class="settings-row detail-action-row" id="btn-smart-gesture-feature"><span><strong>Smart Hide Gestures</strong><small class="settings-hint">Configure and test the supported emergency-hide gesture</small></span><span>›</span></button>
+          <button class="settings-row detail-action-row" id="btn-smart-vault-feature"><span><strong>Encrypted Media Vault</strong><small class="settings-hint">AES-encrypted photos, videos and captures</small></span><span>›</span></button>
+        </div>
+      </div>
+      <div class="settings-section"><div class="settings-section-title">Unlock protection</div>
+        <div class="settings-group">
+          <div class="security-choice-grid" role="radiogroup" aria-label="Primary unlock method">
+            <label class="security-choice"><input type="radio" name="primary-unlock" id="s-pin" checked/><span><strong>PIN</strong><small>4 digits</small></span></label>
+            <label class="security-choice"><input type="radio" name="primary-unlock" id="s-pass"/><span><strong>Password</strong><small>Letters + numbers</small></span></label>
+            <label class="security-choice"><input type="radio" name="primary-unlock" id="s-pattern"/><span><strong>Pattern</strong><small>Draw to unlock</small></span></label>
+          </div>
+          <button class="settings-row detail-action-row" id="btn-change-master-credential" type="button"><span><strong>Change unlock credential</strong><small class="settings-hint">Update the PIN, password or pattern used by all locked apps</small></span><span>›</span></button>
+          <label class="settings-row"><span><strong>Fingerprint / Face ID</strong><small class="settings-hint">Uses the selected method above as compulsory fallback</small></span><label class="toggle"><input type="checkbox" id="s-bio"/><span class="toggle-slider"></span></label></label>
+          <label class="settings-row dependency-row" id="row-random-keypad"><span><strong>Random PIN keypad</strong><small class="settings-hint">Available only with PIN</small></span><label class="toggle"><input type="checkbox" id="s-random-keypad"/><span class="toggle-slider"></span></label></label>
+          <label class="settings-row dependency-row" id="row-invisible-pattern"><span><strong>Invisible pattern</strong><small class="settings-hint">Available only with Pattern</small></span><label class="toggle"><input type="checkbox" id="s-invisible-pattern" disabled/><span class="toggle-slider"></span></label></label>
+          <div class="settings-row"><span>Auto-lock after</span><select class="settings-select" id="s-autolock"><option>5s</option><option>10s</option><option>30s</option><option selected>45s</option><option>60s</option></select></div>
+        </div>
+      </div>
+      <div class="settings-section"><div class="settings-section-title">Intruder &amp; decoy</div>
+        <div class="settings-group">
+          <label class="settings-row"><span><strong>Intruder selfie</strong><small class="settings-hint">Encrypted capture after a wrong unlock attempt</small></span><label class="toggle"><input type="checkbox" id="s-intruder"/><span class="toggle-slider"></span></label></label>
+          <label class="settings-row"><span><strong>Fake error screen</strong><small class="settings-hint">Shows a harmless crash-style decoy</small></span><label class="toggle"><input type="checkbox" id="s-fake-error"/><span class="toggle-slider"></span></label></label>
+          <button class="settings-row detail-action-row" id="btn-view-intruders"><span><strong>Intruder log</strong><small class="settings-hint">View encrypted captures</small></span><span>›</span></button>
+        </div>
+      </div>
+      <div class="settings-section"><div class="settings-section-title">App security</div>
+        <div class="settings-group">
+          <div class="settings-row settings-status-row"><span><strong>Screenshots</strong><small class="settings-hint">Allowed inside VaultX</small></span><span class="status-chip status-chip-on">Allowed</span></div>
+          <div class="settings-row settings-status-row"><span><strong>Credential fallback</strong><small class="settings-hint">Always required when biometric is unavailable</small></span><span class="status-chip status-chip-on">Required</span></div>
+        </div>
+      </div>
+      <div class="advanced-preview-list" aria-label="Active advanced features">
+        <div class="advanced-preview-row"><span>01</span><div><strong>Immediate interception</strong><small>Accessibility-based foreground app detection</small></div><em>Active</em></div>
+        <div class="advanced-preview-row"><span>02</span><div><strong>Screen-off re-lock</strong><small>Clears temporary access when the display turns off</small></div><em>Active</em></div>
+        <div class="advanced-preview-row"><span>03</span><div><strong>Anti-peep credentials</strong><small>Random PIN keypad and invisible pattern options</small></div><em>Active</em></div>
+      </div>
+      <button class="btn-primary btn-indigo" style="width:100%;margin-top:14px" id="btn-advanced-save">Save Advanced Settings</button>
+    </div>
+  </div>
+
+  <!-- ═══ APP ENTRY LOCK SCREEN ═══ -->
+  <div class="screen" id="screen-app-entry">
+    <div class="screen-bg"><div class="orb orb-blue-1"></div></div>
+    <div class="entry-header">
+      <button class="btn-back" id="btn-entry-back"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="entry-app-label" id="entry-app-label">Open App</div>
+      <span class="entry-secure-badge"><i></i> Protected</span>
+    </div>
+    <div class="entry-ad-slot" id="ad-mount-lock" aria-label="Advertisement">
+      <span>ADVERTISEMENT</span><strong>Ad banner space</strong>
+    </div>
+    <div class="screen-body flow-body entry-flow-body">
+      <div class="entry-disguise-icon" id="entry-disguise-icon" aria-hidden="true"></div>
+      <h2 class="flow-title" id="entry-title">Enter your secret</h2>
+      <p class="flow-subtitle" id="entry-subtitle">Use your configured secret to unlock</p>
+
+      <!-- Dynamic lock UI rendered by JS -->
+      <div id="entry-lock-ui"></div>
+
+      <div class="entry-wrong-msg" id="entry-wrong-msg" style="display:none"><span>!</span> Wrong PIN. Try again.</div>
+      <div class="entry-success" id="entry-success" style="display:none">
+        <div class="es-icon">✅</div>
+        <div class="es-text">Unlocked! Opening vault…</div>
+      </div>
+      <div class="entry-privacy-note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.8 2.9 8.2 7 10 4.1-1.8 7-5.2 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Secured locally by VaultX</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ APP DETAIL (Edit Protection) ═══ -->
+  <div class="screen" id="screen-app-detail">
+    <div class="screen-bg"><div class="orb orb-feat-1"></div></div>
+    <div class="screen-header">
+      <button class="btn-back" id="btn-detail-back"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-logo-small"><span>App Settings</span></div>
+      <div style="width:38px"></div>
+    </div>
+    <div class="screen-body settings-body">
+      <div class="detail-app-header" id="detail-app-header">
+        <div class="dah-thumb" id="dah-thumb">📸</div>
+        <div class="dah-info"><div class="dah-name" id="dah-name">Instagram</div><div class="dah-status" id="dah-status">🔒 Locked</div></div>
+      </div>
+      <!-- Quick toggle -->
+      <div class="settings-section"><div class="settings-section-title">⚡ Quick Actions</div>
+        <div class="settings-group">
+          <div class="settings-row">
+            <span id="detail-toggle-label">Locked</span>
+            <label class="toggle"><input type="checkbox" id="detail-lock-toggle" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <button class="settings-row detail-action-row" id="btn-detail-try-unlock">
+            <span>🔓 Test Unlock</span>
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Protection info -->
+      <div class="settings-section"><div class="settings-section-title">🛡️ Protection Details</div>
+        <div class="settings-group">
+          <div class="settings-row"><span>Entry Method</span><strong class="detail-val" id="detail-method">Calculator</strong></div>
+          <div class="settings-row"><span>Disguise</span><strong class="detail-val" id="detail-disguise">🧮 Calculator</strong></div>
+          <div class="settings-row"><span>Secret Hint</span><strong class="detail-val" id="detail-secret-hint">••••</strong></div>
+          <div class="settings-row"><span>Protection Type</span><strong class="detail-val" id="detail-ptype">App Hide</strong></div>
+        </div>
+      </div>
+      <!-- Change options -->
+      <div class="settings-section"><div class="settings-section-title">🔄 Change Settings</div>
+        <div class="settings-group">
+          <button class="settings-row detail-action-row" id="btn-detail-change-lock">
+            <span>Change Entry Method</span>
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button class="settings-row detail-action-row" id="btn-detail-change-disguise">
+            <span>Change Disguise</span>
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Danger -->
+      <div class="settings-section"><div class="settings-section-title">⚠️ Danger Zone</div>
+        <div class="settings-group">
+          <button class="settings-row detail-action-row danger-row" id="btn-detail-remove">
+            <span>Remove All Protection</span>
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+    </div>
+  </div>
+
+  <!-- ═══ APP HIDE FLOW ═══ -->
+  <div class="screen" id="screen-ah-icon">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-features"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:20%"></div></div>
+      <div class="flow-step-label">Step 1 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div class="anim-eye" style="font-size:2rem">🙈</div></div>
+      <h2 class="flow-title">App Hide</h2>
+      <p class="flow-subtitle">Want to disguise this app with a fake icon?</p>
+      <div class="choice-cards">
+        <button class="choice-card choice-yes" id="ah-icon-yes">
+          <div class="cc-anim-icon">✨</div>
+          <div class="cc-text"><strong>Yes, Disguise It!</strong><span>Pick a fake icon — Calculator, Clock, Calendar…</span></div>
+          <svg viewBox="0 0 20 20" fill="none" class="cc-arrow"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="choice-card choice-no" id="ah-icon-no">
+          <div class="cc-anim-icon">⚡</div>
+          <div class="cc-text"><strong>No, Keep Original</strong><span>Skip disguise — go straight to PIN setup</span></div>
+          <svg viewBox="0 0 20 20" fill="none" class="cc-arrow"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-ah-disguise">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:35%"></div></div>
+      <div class="flow-step-label">Step 2 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">🎭</div></div>
+      <h2 class="flow-title">Select Disguise</h2>
+      <p class="flow-subtitle">Your unlock method adapts to the icon you choose</p>
+      <div class="disguise-grid">
+        <button class="disguise-card" data-label="Calculator" data-lock-type="calculator" id="dsg-calc"><div class="dg-anim">🧮</div><span>Calculator</span><div class="dg-lock-badge">Code</div></button>
+        <button class="disguise-card" data-label="Clock" data-lock-type="clock" id="dsg-clock"><div class="dg-anim">🕒</div><span>Clock</span><div class="dg-lock-badge">3× Tap</div></button>
+        <button class="disguise-card" data-label="Calendar" data-lock-type="calendar" id="dsg-cal"><div class="dg-anim">📅</div><span>Calendar</span><div class="dg-lock-badge">3× Date</div></button>
+        <button class="disguise-card" data-label="Dialer" data-lock-type="dialer" id="dsg-dialer"><div class="dg-anim">📞</div><span>Dialer</span><div class="dg-lock-badge">Code</div></button>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-blue" id="btn-disguise-next" disabled><span>Continue</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Clock Lock Setup -->
+  <div class="screen" id="screen-lock-clock">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-disguise"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:55%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">🕒</div></div>
+      <h2 class="flow-title">Clock Secret</h2>
+      <p class="flow-subtitle">Tap the same clock number <strong>3 times</strong> to set your secret</p>
+      <div class="clock-face-wrap">
+        <div class="clock-face" id="clock-face">
+          <div class="clock-center-dot"></div>
+          <div class="clock-hand clock-hour-hand" id="clock-hour-hand"></div>
+          <div class="clock-hand clock-min-hand" id="clock-min-hand"></div>
+          <div class="clock-num" data-num="12" style="top:6%;left:50%;transform:translateX(-50%)">12</div>
+          <div class="clock-num" data-num="1" style="top:16%;right:18%">1</div>
+          <div class="clock-num" data-num="2" style="top:35%;right:6%">2</div>
+          <div class="clock-num" data-num="3" style="top:50%;right:2%;transform:translateY(-50%)">3</div>
+          <div class="clock-num" data-num="4" style="bottom:35%;right:6%">4</div>
+          <div class="clock-num" data-num="5" style="bottom:16%;right:18%">5</div>
+          <div class="clock-num" data-num="6" style="bottom:6%;left:50%;transform:translateX(-50%)">6</div>
+          <div class="clock-num" data-num="7" style="bottom:16%;left:18%">7</div>
+          <div class="clock-num" data-num="8" style="bottom:35%;left:6%">8</div>
+          <div class="clock-num" data-num="9" style="top:50%;left:2%;transform:translateY(-50%)">9</div>
+          <div class="clock-num" data-num="10" style="top:35%;left:6%">10</div>
+          <div class="clock-num" data-num="11" style="top:16%;left:18%">11</div>
+        </div>
+        <div class="clock-tap-status">
+          <div class="clock-chosen-num" id="clock-chosen-num">—</div>
+          <div class="clock-tap-dots"><div class="ctd" id="ctd-1"></div><div class="ctd" id="ctd-2"></div><div class="ctd" id="ctd-3"></div></div>
+          <div class="clock-tap-label" id="clock-tap-label">Choose a number and tap 3×</div>
+        </div>
+      </div>
+      <div class="setup-guide-card">
+        <div class="sgc-header"><div class="sgc-icon">🎬</div><div class="sgc-title">How it works: Tap same number 3× to confirm</div></div>
+        <div class="sgc-anim clock-guide-anim">
+          <div class="cga-clock"><div class="cga-num cga-target">9</div><div class="cga-finger">👆</div><div class="cga-ripple"></div></div>
+          <div class="cga-steps"><div class="cga-step"><span class="cga-step-dot"></span>Tap "9"</div><div class="cga-step"><span class="cga-step-dot"></span>Tap "9" again</div><div class="cga-step"><span class="cga-step-dot"></span>Tap "9" once more ✓</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-blue" id="btn-clock-next" disabled><span>Set This Secret</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Calendar Lock Setup -->
+  <div class="screen" id="screen-lock-calendar">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-disguise"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:55%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">📅</div></div>
+      <h2 class="flow-title">Calendar Secret</h2>
+      <p class="flow-subtitle">Tap the same date <strong>3 times</strong> to set your secret</p>
+      <div class="calendar-wrap">
+        <div class="cal-header"><button class="cal-nav" id="cal-prev">&#8249;</button><span class="cal-month-label" id="cal-month-label">August 2025</span><button class="cal-nav" id="cal-next">&#8250;</button></div>
+        <div class="cal-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-tap-status">
+          <div class="cal-chosen-date" id="cal-chosen-date">—</div>
+          <div class="cal-tap-dots"><div class="ctd" id="cald-1"></div><div class="ctd" id="cald-2"></div><div class="ctd" id="cald-3"></div></div>
+          <div class="cal-tap-label" id="cal-tap-label">Pick a date and tap 3×</div>
+        </div>
+      </div>
+      <div class="setup-guide-card">
+        <div class="sgc-header"><div class="sgc-icon">🎬</div><div class="sgc-title">How it works: Tap same date 3× to confirm</div></div>
+        <div class="sgc-anim cal-guide-anim">
+          <div class="calga-grid"><div class="calga-cell"></div><div class="calga-cell"></div><div class="calga-cell calga-target" id="calga-target">17</div><div class="calga-cell"></div><div class="calga-cell"></div><div class="calga-cell"></div><div class="calga-cell"></div><div class="calga-cell"></div></div>
+          <div class="calga-finger" id="calga-finger">👆</div><div class="calga-count" id="calga-count">0×</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-blue" id="btn-cal-next" disabled><span>Set This Date</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Calculator Lock Setup -->
+  <div class="screen" id="screen-lock-calculator">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-disguise"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:55%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">🧮</div></div>
+      <h2 class="flow-title">Calculator Secret</h2>
+      <p class="flow-subtitle">Type your secret code, then tap <strong>=</strong> to confirm</p>
+      <div class="calc-wrap">
+        <div class="calc-display"><div class="calc-display-label">Secret Code</div><div class="calc-display-value" id="calc-display">_</div></div>
+        <div class="calc-grid">
+          <button class="calc-btn calc-op" data-val="C">C</button><button class="calc-btn calc-op" data-val="+/-">±</button><button class="calc-btn calc-op" data-val="%">%</button><button class="calc-btn calc-op-orange" data-val="÷">÷</button>
+          <button class="calc-btn calc-num" data-val="7">7</button><button class="calc-btn calc-num" data-val="8">8</button><button class="calc-btn calc-num" data-val="9">9</button><button class="calc-btn calc-op-orange" data-val="×">×</button>
+          <button class="calc-btn calc-num" data-val="4">4</button><button class="calc-btn calc-num" data-val="5">5</button><button class="calc-btn calc-num" data-val="6">6</button><button class="calc-btn calc-op-orange" data-val="−">−</button>
+          <button class="calc-btn calc-num" data-val="1">1</button><button class="calc-btn calc-num" data-val="2">2</button><button class="calc-btn calc-num" data-val="3">3</button><button class="calc-btn calc-op-orange" data-val="+">+</button>
+          <button class="calc-btn calc-num calc-zero" data-val="0">0</button><button class="calc-btn calc-num" data-val=".">.</button><button class="calc-btn calc-confirm" id="calc-confirm" data-val="=">=</button>
+        </div>
+      </div>
+      <div class="setup-guide-card">
+        <div class="sgc-header"><div class="sgc-icon">🎬</div><div class="sgc-title">Type any digits → tap = to confirm</div></div>
+        <div class="sgc-anim calcga-anim"><div class="calcga-display" id="calcga-display">_</div><div class="calcga-keys"><div class="calcga-key" id="cgk-1">1</div><div class="calcga-key" id="cgk-2">2</div><div class="calcga-key" id="cgk-3">3</div><div class="calcga-key calcga-eq" id="cgk-eq">=</div></div><div class="calcga-finger" id="calcga-finger">👆</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standard PIN Setup -->
+  <div class="screen" id="screen-ah-pin">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-disguise"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:55%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">🔢</div></div>
+      <h2 class="flow-title">Set Your PIN</h2>
+      <p class="flow-subtitle">Create a 4-digit PIN to unlock your hidden app</p>
+      <div class="pin-display" id="pin-display-set"><div class="pin-dot" id="sd1"></div><div class="pin-dot" id="sd2"></div><div class="pin-dot" id="sd3"></div><div class="pin-dot" id="sd4"></div></div>
+      <div class="numpad" id="numpad-set">
+        <button class="np-btn" data-val="1">1</button><button class="np-btn" data-val="2">2<span class="np-sub">ABC</span></button><button class="np-btn" data-val="3">3<span class="np-sub">DEF</span></button>
+        <button class="np-btn" data-val="4">4<span class="np-sub">GHI</span></button><button class="np-btn" data-val="5">5<span class="np-sub">JKL</span></button><button class="np-btn" data-val="6">6<span class="np-sub">MNO</span></button>
+        <button class="np-btn" data-val="7">7<span class="np-sub">PQRS</span></button><button class="np-btn" data-val="8">8<span class="np-sub">TUV</span></button><button class="np-btn" data-val="9">9<span class="np-sub">WXYZ</span></button>
+        <button class="np-btn np-empty"></button><button class="np-btn" data-val="0">0</button><button class="np-btn np-del" id="np-del-set">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-ah-confirm-pin">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-ah-pin"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:70%"></div></div>
+      <div class="flow-step-label">Step 4 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">✅</div></div>
+      <h2 class="flow-title">Confirm PIN</h2>
+      <p class="flow-subtitle">Re-enter your PIN to make sure it's correct</p>
+      <div class="pin-display" id="pin-display-confirm"><div class="pin-dot" id="cd1"></div><div class="pin-dot" id="cd2"></div><div class="pin-dot" id="cd3"></div><div class="pin-dot" id="cd4"></div></div>
+      <p class="pin-error" id="pin-error" style="display:none">❌ PINs don't match. Try again.</p>
+      <div class="numpad" id="numpad-confirm">
+        <button class="np-btn" data-val="1">1</button><button class="np-btn" data-val="2">2<span class="np-sub">ABC</span></button><button class="np-btn" data-val="3">3<span class="np-sub">DEF</span></button>
+        <button class="np-btn" data-val="4">4<span class="np-sub">GHI</span></button><button class="np-btn" data-val="5">5<span class="np-sub">JKL</span></button><button class="np-btn" data-val="6">6<span class="np-sub">MNO</span></button>
+        <button class="np-btn" data-val="7">7<span class="np-sub">PQRS</span></button><button class="np-btn" data-val="8">8<span class="np-sub">TUV</span></button><button class="np-btn" data-val="9">9<span class="np-sub">WXYZ</span></button>
+        <button class="np-btn np-empty"></button><button class="np-btn" data-val="0">0</button><button class="np-btn np-del" id="np-del-confirm">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choose App -->
+  <div class="screen" id="screen-ah-choose-app">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back" id="ah-chooseapp-back"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar blue-bar" style="width:88%"></div></div>
+      <div class="flow-step-label">Step 4 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap blue-flow"><div style="font-size:2rem">📱</div></div>
+      <h2 class="flow-title">Choose App to Hide</h2>
+      <p class="flow-subtitle">Select the app you want to protect</p>
+      <div class="perm-banner"><div class="perm-icon">🔑</div><div class="perm-text"><strong>Permission Required</strong><span>VaultX needs accessibility access</span></div><button class="perm-btn" id="btn-grant-perm">Grant</button></div>
+      <div class="app-list">
+        <button class="app-item" data-app="Instagram" data-icon="📸" data-color="linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)" id="app-instagram"><div class="app-thumb" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">📸</div><div class="app-info"><strong>Instagram</strong><span>Social</span></div><div class="app-select-circle" id="sel-instagram"></div></button>
+        <button class="app-item" data-app="WhatsApp" data-icon="💬" data-color="linear-gradient(135deg,#25d366,#128c7e)" id="app-whatsapp"><div class="app-thumb" style="background:linear-gradient(135deg,#25d366,#128c7e)">💬</div><div class="app-info"><strong>WhatsApp</strong><span>Messaging</span></div><div class="app-select-circle" id="sel-whatsapp"></div></button>
+        <button class="app-item" data-app="Gallery" data-icon="🖼️" data-color="linear-gradient(135deg,#4f46e5,#7c3aed)" id="app-gallery"><div class="app-thumb" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">🖼️</div><div class="app-info"><strong>Gallery</strong><span>Photos</span></div><div class="app-select-circle" id="sel-gallery"></div></button>
+        <button class="app-item" data-app="Snapchat" data-icon="👻" data-color="linear-gradient(135deg,#fffc00,#f7c400)" id="app-snapchat"><div class="app-thumb" style="background:linear-gradient(135deg,#fffc00,#f7c400)">👻</div><div class="app-info"><strong>Snapchat</strong><span>Social</span></div><div class="app-select-circle" id="sel-snapchat"></div></button>
+        <button class="app-item" data-app="Telegram" data-icon="✈️" data-color="linear-gradient(135deg,#0088cc,#005fa3)" id="app-telegram"><div class="app-thumb" style="background:linear-gradient(135deg,#0088cc,#005fa3)">✈️</div><div class="app-info"><strong>Telegram</strong><span>Messaging</span></div><div class="app-select-circle" id="sel-telegram"></div></button>
+        <button class="app-item" data-app="TikTok" data-icon="🎵" data-color="linear-gradient(135deg,#010101,#ee1d52)" id="app-tiktok"><div class="app-thumb" style="background:linear-gradient(135deg,#010101,#ee1d52)">🎵</div><div class="app-info"><strong>TikTok</strong><span>Entertainment</span></div><div class="app-select-circle" id="sel-tiktok"></div></button>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-blue" id="btn-ah-finish" disabled><span>Hide App</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- App Hide Done -->
+  <div class="screen" id="screen-ah-done">
+    <div class="screen-bg blue-bg"><div class="orb orb-blue-1"></div><div class="orb orb-blue-2"></div></div>
+    <div class="screen-body done-body">
+      <div class="done-confetti"><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div></div>
+      <div class="done-animation"><div class="done-ring"></div><div class="done-check">✓</div></div>
+      <h2 class="done-title">App Hidden! 🎉</h2>
+      <p class="done-desc">Your app is now disguised and protected.</p>
+      <div class="done-summary">
+        <div class="ds-row"><span>Disguise</span><strong id="done-disguise-label">—</strong></div>
+        <div class="ds-row"><span>App</span><strong id="done-app-label">—</strong></div>
+        <div class="ds-row"><span>Entry Method</span><strong id="done-ah-method">—</strong></div>
+        <div class="ds-row"><span>Secret</span><strong id="done-ah-secret">—</strong></div>
+      </div>
+      <div class="done-actions">
+        <button class="btn-primary btn-blue" id="btn-ah-try-unlock">🔓 Test Unlock</button>
+        <button class="btn-primary btn-green" id="btn-ah-open-vault">🔐 Open Vault</button>
+        <button class="btn-secondary" id="btn-ah-done-another">Add Another</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SMART HIDE FLOW ═══ -->
+  <div class="screen" id="screen-sh-method">
+    <div class="screen-bg green-bg"><div class="orb orb-green-1"></div><div class="orb orb-green-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-features"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar green-bar" style="width:20%"></div></div>
+      <div class="flow-step-label">Step 1 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap green-flow"><div style="font-size:2rem">👻</div></div>
+      <h2 class="flow-title green-title">Smart Hide</h2>
+      <p class="flow-subtitle">Choose one private-vault shortcut</p>
+
+      <div class="sh-launcher-note" id="sh-launcher-note" role="status" aria-live="polite">
+        <div class="sh-launcher-note-icon" aria-hidden="true">⌂</div>
+        <div class="sh-launcher-note-copy">
+          <strong>Home-screen gestures</strong>
+          <span id="sh-launcher-note-text">Select a method below. VaultX will guide you through a real gesture test.</span>
+        </div>
+        <span class="sh-launcher-note-state" id="sh-launcher-note-state">Choose one</span>
+      </div>
+      
+      <div class="method-list">
+        <!-- 1. Triple Tap -->
+        <button class="method-card" data-method="triple-tap" id="method-triple">
+          <div class="mc-anim-wrap mc-green">
+            <div class="gmc-anim triple-tap-anim"><div class="tta-ring r1"></div><div class="tta-ring r2"></div><div class="tta-ring r3"></div><div class="tta-icon" style="font-size:.9rem">👆</div></div>
+          </div>
+          <div class="mc-text"><strong>Triple Tap</strong><span>Tap an empty Home area 3× quickly</span><div class="mc-badge">Instant Hide</div></div>
+          <div class="mc-radio" id="radio-triple"></div>
+        </button>
+
+        <!-- Native accelerometer trigger -->
+        <button class="method-card" data-method="shake" id="method-shake">
+          <div class="mc-anim-wrap mc-orange">
+            <div class="gmc-anim"><div style="font-size:1.15rem">📳</div></div>
+          </div>
+          <div class="mc-text"><strong>Shake Device</strong><span>Shake the phone to instantly hide VaultX</span><div class="mc-badge" style="background:rgba(251,146,60,.15);color:var(--orange)">Native sensor</div></div>
+          <div class="mc-radio" id="radio-shake"></div>
+        </button>
+
+        <!-- 3. Two-Finger Spread -->
+        <button class="method-card" data-method="two-finger-spread" id="method-spread">
+          <div class="mc-anim-wrap mc-blue">
+            <div class="gmc-anim spread-anim"><div class="spa-f spa-f1" style="font-size:.9rem">☝️</div><div class="spa-f spa-f2" style="font-size:.9rem">☝️</div></div>
+          </div>
+          <div class="mc-text"><strong>Two-Finger Spread</strong><span>Place two fingers together, then spread</span><div class="mc-badge" style="background:rgba(96,165,250,.15);color:var(--blue)">Gesture</div></div>
+          <div class="mc-radio" id="radio-spread"></div>
+        </button>
+
+        <!-- 4. Pinch-In -->
+        <button class="method-card" data-method="pinch-in" id="method-pinch">
+          <div class="mc-anim-wrap mc-orange">
+            <div class="gmc-anim pinch-anim"><div class="pia-f pia-f1" style="font-size:.9rem">☝️</div><div class="pia-f pia-f2" style="font-size:.9rem">☝️</div></div>
+          </div>
+          <div class="mc-text"><strong>Pinch-In</strong><span>Place two fingers apart, then pinch inward</span><div class="mc-badge" style="background:rgba(251,146,60,.15);color:var(--orange)">Gesture</div></div>
+          <div class="mc-radio" id="radio-pinch"></div>
+        </button>
+
+        <!-- 5. Double Tap Empty Area -->
+        <button class="method-card" data-method="double-tap" id="method-dtap">
+          <div class="mc-anim-wrap mc-blue">
+            <div class="gmc-anim double-tap-anim"><div class="dta-ring r1"></div><div class="dta-ring r2"></div><div class="dta-icon" style="font-size:.9rem">👆</div></div>
+          </div>
+          <div class="mc-text"><strong>Double Tap Empty Area</strong><span>Tap the same empty Home area twice</span><div class="mc-badge" style="background:rgba(96,165,250,.15);color:var(--blue)">Discreet</div></div>
+          <div class="mc-radio" id="radio-dtap"></div>
+        </button>
+
+        <!-- 6. Long Press Hidden Area -->
+        <button class="method-card" data-method="long-press" id="method-lp">
+          <div class="mc-anim-wrap mc-yellow">
+            <div class="gmc-anim longpress-anim"><div class="lpa-fill"></div><div class="lpa-icon" style="font-size:1rem">🖐️</div></div>
+          </div>
+          <div class="mc-text"><strong>Long Press Empty Area</strong><span>Hold one finger still for 1.5 seconds</span><div class="mc-badge" style="background:rgba(251,191,36,.15);color:var(--yellow)">Hold 1.5s</div></div>
+          <div class="mc-radio" id="radio-lp"></div>
+        </button>
+
+        <!-- 7. Three-Finger Swipe -->
+        <button class="method-card" data-method="three-finger-swipe" id="method-3sw">
+          <div class="mc-anim-wrap mc-purple">
+            <div class="gmc-anim swipe3-anim" style="flex-direction:column;gap:3px"><div class="s3a-line"></div><div class="s3a-line"></div><div class="s3a-line"></div></div>
+          </div>
+          <div class="mc-text"><strong>Three-Finger Swipe</strong><span>Swipe 3 fingers in any direction</span><div class="mc-badge" style="background:rgba(167,139,250,.15);color:var(--purple)">Multi-Touch</div></div>
+          <div class="mc-radio" id="radio-3sw"></div>
+        </button>
+
+        <!-- 8. Draw Secret Shape -->
+        <button class="method-card" data-method="secret-shape" id="method-shape">
+          <div class="mc-anim-wrap mc-red">
+            <div class="gmc-anim shape-anim"><div class="sha-d sha-d1 lit"></div><div class="sha-d sha-d2 lit"></div><div class="sha-d sha-d3 lit"></div></div>
+          </div>
+          <div class="mc-text"><strong>Draw Secret Shape</strong><span>Draw a pattern/triangle to unlock</span><div class="mc-badge" style="background:rgba(251,113,133,.15);color:var(--red)">Secret Pattern</div></div>
+          <div class="mc-radio" id="radio-shape"></div>
+        </button>
+
+        <!-- 9. Simple 4-Digit Password / PIN -->
+        <button class="method-card" data-method="secret-pin" id="method-pin">
+          <div class="mc-anim-wrap mc-green">
+            <div class="gmc-anim pin-entry-anim" style="gap:5px"><div class="pinEa-dots" style="gap:4px"><div class="pead lit" style="width:8px;height:8px"></div><div class="pead lit" style="width:8px;height:8px"></div><div class="pead lit" style="width:8px;height:8px"></div><div class="pead lit" style="width:8px;height:8px"></div></div></div>
+          </div>
+          <div class="mc-text"><strong>Simple 4-Digit Password</strong><span>Secret dial code to reveal hidden apps</span><div class="mc-badge">Easy Passcode</div></div>
+          <div class="mc-radio" id="radio-pin"></div>
+        </button>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-green" id="btn-sh-method-next" disabled><span id="btn-sh-method-next-label">Choose a method</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-sh-setup">
+    <div class="screen-bg green-bg"><div class="orb orb-green-1"></div><div class="orb orb-green-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-sh-method"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar green-bar" style="width:50%"></div></div>
+      <div class="flow-step-label">Step 2 of 4</div>
+    </div>
+    <div class="screen-body flow-body" style="gap:10px">
+      <div class="flow-icon-wrap green-flow"><div style="font-size:2rem">🎬</div></div>
+      <h2 class="flow-title green-title">Smart Hide in Action</h2>
+      <p class="flow-subtitle" id="sh-setup-desc">Watch how your trigger hides &amp; reveals apps</p>
+
+      <!-- 1. Hero Live Demonstration Card -->
+      <div class="sh-hero-demo-card">
+        <div class="sh-hero-header">
+          <div class="sh-hero-title"><span id="sh-exp-method-icon">👆</span><strong id="sh-exp-method-title">Triple Tap Trigger</strong></div>
+          <span class="sh-hero-pill" id="sh-exp-stage-label">Step 1: Gesture</span>
+        </div>
+        
+        <!-- Live Mini Phone Stage -->
+        <div class="sh-stage-wrapper">
+          <div class="sh-stage-grid-bg"></div>
+          <div class="sh-mini-phone" id="sh-mini-phone-el">
+            <div class="sh-mp-notch"></div>
+            <div class="sh-mp-screen">
+              <!-- App 1: Safe App -->
+              <div class="sh-mp-app" style="background:linear-gradient(135deg,#25d366,#128c7e)">💬</div>
+              <!-- App 2: Target App that Vanishes -->
+              <div class="sh-mp-app app-hidden-target" id="sh-target-app-el" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">📸</div>
+              <!-- App 3: Safe App -->
+              <div class="sh-mp-app" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">🖼️</div>
+
+              <!-- Animated Gesture Hand / Sensor Actor -->
+              <div class="sh-mp-gesture-layer">
+                <div class="sh-hand-actor" id="sh-hand-actor-el">👆</div>
+                <div class="sh-smoke-poof" id="sh-smoke-poof-el">💨✨</div>
+              </div>
+            </div>
+            <div class="sh-mp-status-banner" id="sh-status-banner-el">
+              <span>🛡️</span><span id="sh-status-banner-txt">Vanishing app…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: Replay Button & Steps -->
+        <div class="sh-hero-controls">
+          <button class="sh-replay-btn" id="btn-sh-test-trigger">
+            <span>⚡</span><span>Replay Preview</span>
+          </button>
+          <div class="sh-hero-steps">
+            <div class="sh-hero-step active" id="sh-step-1"><strong>1.</strong> Trigger</div>
+            <div class="sh-hero-step" id="sh-step-2"><strong>2.</strong> Stealth</div>
+            <div class="sh-hero-step" id="sh-step-3"><strong>3.</strong> Restore</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Compact & Friendly Backup PIN Card -->
+      <div class="sh-passcode-card">
+        <div class="sh-pc-top">
+          <div class="sh-pc-info">
+            <div class="sh-pc-title"><span>🔐</span> Backup 4-Digit Passcode</div>
+            <span class="sh-pc-sub">Use anytime to restore your hidden vault</span>
+          </div>
+        </div>
+
+        <!-- Active Digits & Presets -->
+        <div class="sh-pc-digits-wrap">
+          <div class="sh-pc-display" id="sh-pin-digits-display">
+            <div class="sh-pc-digit" id="sh-pcd-1">1</div>
+            <div class="sh-pc-digit" id="sh-pcd-2">2</div>
+            <div class="sh-pc-digit" id="sh-pcd-3">3</div>
+            <div class="sh-pc-digit" id="sh-pcd-4">4</div>
+          </div>
+          <div class="sh-pc-presets">
+            <button class="sh-pc-preset-chip active" data-preset="1234">★ 1234</button>
+            <button class="sh-pc-preset-chip" data-preset="0000">0000</button>
+            <button class="sh-pc-preset-chip" data-preset="2580">2580</button>
+            <button class="sh-pc-custom-btn" id="btn-toggle-custom-pin">✏️ Custom</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Custom Numpad Drawer -->
+        <div class="sh-custom-numpad-drawer" id="sh-custom-drawer">
+          <div class="numpad" id="numpad-sh-pin">
+            <button class="np-btn" data-val="1">1</button><button class="np-btn" data-val="2">2</button><button class="np-btn" data-val="3">3</button>
+            <button class="np-btn" data-val="4">4</button><button class="np-btn" data-val="5">5</button><button class="np-btn" data-val="6">6</button>
+            <button class="np-btn" data-val="7">7</button><button class="np-btn" data-val="8">8</button><button class="np-btn" data-val="9">9</button>
+            <button class="np-btn np-empty"></button><button class="np-btn" data-val="0">0</button><button class="np-btn np-del" id="np-del-sh-pin">⌫</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Modern Stealth Preferences -->
+      <div class="sh-prefs-card">
+        <div class="toggle-row"><div class="toggle-info"><strong>Haptic Feedback</strong><span>Vibrate gently on trigger</span></div><label class="toggle"><input type="checkbox" id="chk-haptic" checked/><span class="toggle-slider green-toggle"></span></label></div>
+        <div class="toggle-row"><div class="toggle-info"><strong>Silent Stealth Mode</strong><span>No sound or visible alerts</span></div><label class="toggle"><input type="checkbox" id="chk-silent" checked/><span class="toggle-slider green-toggle"></span></label></div>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-green" id="btn-sh-setup-next"><span>Continue to Confirm</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-sh-confirm">
+    <div class="screen-bg green-bg"><div class="orb orb-green-1"></div><div class="orb orb-green-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-sh-setup"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar green-bar" style="width:75%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap green-flow"><div style="font-size:2rem">🎯</div></div>
+      <h2 class="flow-title green-title">Confirm Gesture &amp; PIN</h2>
+      <p class="flow-subtitle">Try it here first, or test the gesture on your Home screen</p>
+      
+      <div class="confirm-gesture-box" id="sh-confirm-box">
+        <div class="cg-inner" id="sh-confirm-inner">
+          <span class="cg-text" id="sh-confirm-title">Perform Gesture or Enter PIN</span>
+          <span class="cg-sub" id="sh-confirm-sub">Tap here to test instant hide / reveal</span>
+        </div>
+      </div>
+      <div class="confirm-status" id="sh-confirm-status">Waiting for test…</div>
+      <div class="confirm-retry-note">Tested successfully? Tap Confirm &amp; Activate below.</div>
+      <div class="sh-confirm-access" id="sh-confirm-access" role="status" aria-live="polite">
+        <div class="sh-confirm-access-copy">
+          <strong>Test it on your Home screen</strong>
+          <span id="sh-access-state">Screen access required</span>
+        </div>
+        <button class="btn-secondary btn-sh-access" id="btn-sh-screen-access" type="button">Enable screen access</button>
+      </div>
+      <button class="btn-secondary sh-home-trial" id="btn-sh-home-trial" type="button" disabled>
+        <span>Try on Home screen</span>
+        <small>Set VaultX as Default Home, then perform the gesture on an empty area</small>
+      </button>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-green" id="btn-sh-confirm"><span>Confirm &amp; Activate</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+      <button class="btn-ghost btn-green-ghost" id="btn-sh-retry">Retry from Method Selection</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-sh-done">
+    <div class="screen-bg green-bg"><div class="orb orb-green-1"></div><div class="orb orb-green-2"></div></div>
+    <div class="screen-body done-body">
+      <div class="done-confetti"><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div><div class="conf-dot"></div></div>
+      <div class="done-animation green-done"><div class="done-ring green-ring"></div><div class="done-check green-check">✓</div></div>
+      <h2 class="done-title">Smart Hide Active! 🎉</h2>
+      <p class="done-desc">Your gesture is set. Apps will vanish on trigger.</p>
+      <div class="done-summary"><div class="ds-row"><span>Gesture</span><strong id="done-sh-method">—</strong></div></div>
+      <div class="done-actions">
+        <button class="btn-primary btn-green" id="btn-sh-open-vault">🔐 Open Vault</button>
+        <button class="btn-secondary" id="btn-sh-done-home">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ APP LOCK FLOW ═══ -->
+  <div class="screen" id="screen-al-type">
+    <div class="screen-bg red-bg"><div class="orb orb-red-1"></div><div class="orb orb-red-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-features"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar red-bar" style="width:20%"></div></div>
+      <div class="flow-step-label">Step 1 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap red-flow"><div style="font-size:2rem">🔒</div></div>
+      <h2 class="flow-title red-title">App Lock</h2>
+      <p class="flow-subtitle">Select your lock type</p>
+      <div class="lock-type-grid">
+        <button class="lock-type-card" data-lock="pin" id="lt-pin"><div class="ltc-icon">🔢</div><strong>PIN</strong><span>4–6 digits</span></button>
+        <button class="lock-type-card" data-lock="password" id="lt-password"><div class="ltc-icon">🔑</div><strong>Password</strong><span>Alphanumeric</span></button>
+        <button class="lock-type-card" data-lock="pattern" id="lt-pattern"><div class="ltc-icon">⬛</div><strong>Pattern</strong><span>Draw to unlock</span></button>
+        <button class="lock-type-card" data-lock="biometric" id="lt-bio"><div class="ltc-icon">👆</div><strong>Biometric</strong><span>Fingerprint/Face</span></button>
+        <button class="lock-type-card" data-lock="pin-bio" id="lt-pin-bio"><div class="ltc-icon">🏰</div><strong>PIN + Bio</strong><span>Combined</span></button>
+        <button class="lock-type-card" data-lock="pass-bio" id="lt-pass-bio"><div class="ltc-icon">⚡</div><strong>Pass + Bio</strong><span>Combined</span></button>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-red" id="btn-al-type-next" disabled><span>Continue</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-al-configure">
+    <div class="screen-bg red-bg"><div class="orb orb-red-1"></div><div class="orb orb-red-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-al-type"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar red-bar" style="width:50%"></div></div>
+      <div class="flow-step-label">Step 2 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap red-flow"><span style="font-size:2.2rem">⚙️</span></div>
+      <h2 class="flow-title red-title">Configure Lock</h2>
+      <p class="flow-subtitle" id="al-configure-desc">Set up your PIN</p>
+      <div id="al-pin-config">
+        <div class="pin-display" id="al-pin-display"><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div></div>
+        <div class="numpad" id="numpad-al">
+          <button class="np-btn red-np" data-val="1">1</button><button class="np-btn red-np" data-val="2">2<span class="np-sub">ABC</span></button><button class="np-btn red-np" data-val="3">3<span class="np-sub">DEF</span></button>
+          <button class="np-btn red-np" data-val="4">4<span class="np-sub">GHI</span></button><button class="np-btn red-np" data-val="5">5<span class="np-sub">JKL</span></button><button class="np-btn red-np" data-val="6">6<span class="np-sub">MNO</span></button>
+          <button class="np-btn red-np" data-val="7">7<span class="np-sub">PQRS</span></button><button class="np-btn red-np" data-val="8">8<span class="np-sub">TUV</span></button><button class="np-btn red-np" data-val="9">9<span class="np-sub">WXYZ</span></button>
+          <button class="np-btn np-empty"></button><button class="np-btn red-np" data-val="0">0</button><button class="np-btn np-del" id="np-del-al">⌫</button>
+        </div>
+      </div>
+      <div id="al-password-config" style="display:none">
+        <div class="password-input-wrap"><input type="password" class="password-input" id="al-password-input" placeholder="Enter password" autocomplete="new-password"/><button class="eye-btn" id="al-eye-btn">👁️</button></div>
+
+        <button class="btn-primary btn-red" id="btn-al-pw-next" disabled><span>Continue</span></button>
+      </div>
+      <div id="al-pattern-config" style="display:none">
+        <canvas class="pattern-canvas" id="al-pattern-canvas" width="240" height="200"></canvas>
+        <p class="pattern-hint" id="al-pattern-hint">Draw at least 4 dots</p>
+        <button class="btn-ghost btn-red-ghost" id="btn-al-pattern-reset">Reset Pattern</button>
+        <button class="btn-primary btn-red" id="btn-al-pattern-next" disabled><span>Continue</span></button>
+      </div>
+      <div id="al-bio-config" style="display:none">
+        <div class="bio-scan-area" id="al-bio-area"><div class="bio-rings"><div class="bio-ring br1"></div><div class="bio-ring br2"></div><div class="bio-ring br3"></div></div><div class="bio-icon">👆</div></div>
+        <p class="bio-hint" id="al-bio-hint">Place your finger on the sensor</p>
+        <button class="btn-primary btn-red" id="btn-al-bio-scan">Scan Fingerprint</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-al-choose-apps">
+    <div class="screen-bg red-bg"><div class="orb orb-red-1"></div><div class="orb orb-red-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-al-configure"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar red-bar" style="width:70%"></div></div>
+      <div class="flow-step-label">Step 3 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="picker-heading"><div><h2 class="flow-title red-title">Choose apps</h2><p class="flow-subtitle">Tap any app to protect it</p></div><span class="picker-count" id="al-selected-count">0 selected</span></div>
+      <label class="app-search"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="al-app-search" type="search" placeholder="Search apps" autocomplete="off" aria-label="Search installed apps"/></label>
+      <div class="app-list" id="al-app-list">
+        <button class="app-item multi-select" data-app="Instagram" data-icon="📸" data-color="linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)"><div class="app-thumb" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)">📸</div><div class="app-info"><strong>Instagram</strong><span>Social</span></div><div class="app-select-circle"></div></button>
+        <button class="app-item multi-select" data-app="WhatsApp" data-icon="💬" data-color="linear-gradient(135deg,#25d366,#128c7e)"><div class="app-thumb" style="background:linear-gradient(135deg,#25d366,#128c7e)">💬</div><div class="app-info"><strong>WhatsApp</strong><span>Messaging</span></div><div class="app-select-circle"></div></button>
+        <button class="app-item multi-select" data-app="Gallery" data-icon="🖼️" data-color="linear-gradient(135deg,#4f46e5,#7c3aed)"><div class="app-thumb" style="background:linear-gradient(135deg,#4f46e5,#7c3aed)">🖼️</div><div class="app-info"><strong>Gallery</strong><span>Photos</span></div><div class="app-select-circle"></div></button>
+        <button class="app-item multi-select" data-app="Snapchat" data-icon="👻" data-color="linear-gradient(135deg,#fffc00,#f7c400)"><div class="app-thumb" style="background:linear-gradient(135deg,#fffc00,#f7c400)">👻</div><div class="app-info"><strong>Snapchat</strong><span>Social</span></div><div class="app-select-circle"></div></button>
+        <button class="app-item multi-select" data-app="Telegram" data-icon="✈️" data-color="linear-gradient(135deg,#0088cc,#005fa3)"><div class="app-thumb" style="background:linear-gradient(135deg,#0088cc,#005fa3)">✈️</div><div class="app-info"><strong>Telegram</strong><span>Messaging</span></div><div class="app-select-circle"></div></button>
+        <button class="app-item multi-select" data-app="Gmail" data-icon="✉️" data-color="linear-gradient(135deg,#ea4335,#fbbc05)"><div class="app-thumb" style="background:linear-gradient(135deg,#ea4335,#fbbc05)">✉️</div><div class="app-info"><strong>Gmail</strong><span>Email</span></div><div class="app-select-circle"></div></button>
+      </div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-red" id="btn-al-apps-next" disabled><span>Protect selected apps</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-al-verify">
+    <div class="screen-bg red-bg"><div class="orb orb-red-1"></div><div class="orb orb-red-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-al-choose-apps"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar red-bar" style="width:90%"></div></div>
+      <div class="flow-step-label">Step 4 of 4</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap red-flow"><span style="font-size:2.2rem">🔑</span></div>
+      <h2 class="flow-title red-title">Confirm &amp; Verify</h2>
+      <p class="flow-subtitle">Re-enter your lock to verify</p>
+      <div id="al-verify-pin-wrap">
+        <div class="pin-display" id="al-verify-display"><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div><div class="pin-dot red-dot"></div></div>
+        <p class="pin-error" id="al-verify-error" style="display:none">❌ Doesn't match. Try again.</p>
+        <div class="numpad" id="numpad-al-verify">
+          <button class="np-btn red-np" data-val="1">1</button><button class="np-btn red-np" data-val="2">2<span class="np-sub">ABC</span></button><button class="np-btn red-np" data-val="3">3<span class="np-sub">DEF</span></button>
+          <button class="np-btn red-np" data-val="4">4<span class="np-sub">GHI</span></button><button class="np-btn red-np" data-val="5">5<span class="np-sub">JKL</span></button><button class="np-btn red-np" data-val="6">6<span class="np-sub">MNO</span></button>
+          <button class="np-btn red-np" data-val="7">7<span class="np-sub">PQRS</span></button><button class="np-btn red-np" data-val="8">8<span class="np-sub">TUV</span></button><button class="np-btn red-np" data-val="9">9<span class="np-sub">WXYZ</span></button>
+          <button class="np-btn np-empty"></button><button class="np-btn red-np" data-val="0">0</button><button class="np-btn np-del" id="np-del-al-verify">⌫</button>
+        </div>
+      </div>
+      <div id="al-verify-pw-wrap" style="display:none">
+        <div class="password-input-wrap"><input type="password" class="password-input" id="al-verify-pw-input" placeholder="Re-enter password"/><button class="eye-btn" id="al-verify-eye-btn">👁️</button></div>
+        <button class="btn-primary btn-red" id="btn-al-verify-pw" style="margin-top:16px"><span>Verify Password</span></button>
+      </div>
+      <div id="al-verify-pattern-wrap" style="display:none">
+        <canvas class="pattern-canvas" id="al-verify-pattern-canvas" width="240" height="200"></canvas>
+        <p class="pattern-hint" id="al-verify-pattern-hint">Draw your pattern to verify</p>
+        <button class="btn-ghost btn-red-ghost" id="btn-al-verify-pattern-reset">Reset</button>
+        <button class="btn-primary btn-red" id="btn-al-verify-pattern-next" style="margin-top:12px" disabled><span>Verify Pattern</span></button>
+      </div>
+      <div id="al-verify-bio-wrap" style="display:none">
+        <div class="bio-scan-area" id="al-verify-bio-area"><div class="bio-rings"><div class="bio-ring br1"></div><div class="bio-ring br2"></div><div class="bio-ring br3"></div></div><div class="bio-icon">👆</div></div>
+        <p class="bio-hint" id="al-verify-bio-hint">Touch the sensor to verify biometric</p>
+        <button class="btn-primary btn-red" id="btn-al-verify-bio-scan" style="margin-top:16px">Verify Fingerprint</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-al-done">
+    <div class="screen-bg red-bg"><div class="orb orb-red-1"></div><div class="orb orb-red-2"></div></div>
+    <div class="screen-body done-body">
+      <div class="done-animation red-done"><div class="done-ring red-ring"></div><div class="done-check red-check">✓</div></div>
+      <h2 class="done-title">App Lock Active! 🎉</h2>
+      <p class="done-desc">Your apps are now locked and protected.</p>
+      <div class="done-summary">
+        <div class="ds-row"><span>Lock Type</span><strong id="done-al-type">—</strong></div>
+        <div class="ds-row"><span>Protected Apps</span><strong id="done-al-apps">—</strong></div>
+      </div>
+      <div class="done-actions">
+        <button class="btn-primary btn-red" id="btn-al-open-vault">🔐 Open Vault</button>
+        <button class="btn-secondary" id="btn-al-done-home">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ LOCK + HIDE FLOW ═══ -->
+  <div class="screen" id="screen-lh-intro">
+    <div class="screen-bg purple-bg"><div class="orb orb-purple-1"></div><div class="orb orb-purple-2"></div></div>
+    <div class="screen-header">
+      <button class="btn-back flow-back" data-back="screen-features"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="flow-progress"><div class="fp-bar purple-bar" style="width:5%"></div></div>
+      <div class="flow-step-label">Overview</div>
+    </div>
+    <div class="screen-body flow-body">
+      <div class="flow-icon-wrap purple-flow"><span style="font-size:2.2rem">⚡</span></div>
+      <h2 class="flow-title purple-title">Lock + Hide</h2>
+      <p class="flow-subtitle">Ultimate protection in 2 steps</p>
+      <div class="lh-flowchart">
+        <div class="lh-fc-node start-node"><div class="fc-icon">🎯</div><div class="fc-text"><strong>Secret Entry</strong><p>Gesture or secret code</p></div></div>
+        <div class="lh-fc-arrow">↓</div>
+        <div class="lh-fc-node green-node"><div class="fc-icon">👻</div><div class="fc-text"><strong>Step 1: Smart Hide</strong><p>Set gesture trigger</p></div><div class="fc-badge green-badge">🟢</div></div>
+        <div class="lh-fc-arrow">↓</div>
+        <div class="lh-fc-node red-node"><div class="fc-icon">🔒</div><div class="fc-text"><strong>Step 2: App Lock</strong><p>Authenticate before access</p></div><div class="fc-badge red-badge">🔴</div></div>
+        <div class="lh-fc-arrow">↓</div>
+        <div class="lh-fc-node vault-node"><div class="fc-icon">🏦</div><div class="fc-text"><strong>Hidden Vault</strong><p>Access protected apps</p></div></div>
+      </div>
+      <div class="lh-info-badge"><span>🏰</span><span>Hidden + Locked = Maximum Security</span></div>
+    </div>
+    <div class="screen-footer flow-footer">
+      <button class="btn-primary btn-purple" id="btn-lh-start"><span>Start Step 1 — Smart Hide</span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-lh-done">
+    <div class="screen-bg purple-bg"><div class="orb orb-purple-1"></div><div class="orb orb-purple-2"></div></div>
+    <div class="screen-body done-body">
+      <div class="done-animation purple-done"><div class="done-ring purple-ring"></div><div class="done-check purple-check">✓</div></div>
+      <h2 class="done-title">Lock + Hide Complete! 🎉</h2>
+      <p class="done-desc">Maximum protection activated.</p>
+      <div class="done-summary">
+        <div class="ds-row"><span>Smart Hide</span><strong>✓ Active</strong></div>
+        <div class="ds-row"><span>App Lock</span><strong>✓ Active</strong></div>
+        <div class="ds-row"><span>Security Level</span><strong style="color:#fbbf24">🏰 Maximum</strong></div>
+      </div>
+      <div class="lh-security-score"><div class="ss-label">Security Score</div><div class="ss-bar-wrap"><div class="ss-bar" id="ss-bar"></div></div><div class="ss-value">100%</div></div>
+      <div class="done-actions">
+        <button class="btn-primary btn-purple" id="btn-lh-open-vault">🔐 Open Vault</button>
+        <button class="btn-secondary" id="btn-lh-done-home">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Guided Android permission setup -->
+    <div class="permission-sheet" id="permission-sheet" aria-hidden="true">
+      <button class="permission-sheet-scrim" id="permission-sheet-scrim" aria-label="Close permission setup"></button>
+      <section class="permission-sheet-card" role="dialog" aria-modal="true" aria-labelledby="permission-sheet-title">
+        <div class="permission-sheet-handle" aria-hidden="true"></div>
+        <div class="permission-sheet-head">
+          <span class="permission-sheet-mark" aria-hidden="true">✓</span>
+          <div><span class="permission-sheet-eyebrow">One-time setup</span><h2 id="permission-sheet-title">Keep App Lock working</h2></div>
+          <button class="permission-sheet-close" id="permission-sheet-close" aria-label="Close">×</button>
+        </div>
+        <div class="permission-score-guide"><span><b>40%</b>Core lock</span><i>+</i><span><b>30%</b>Usage</span><i>+</i><span><b>30%</b>Background</span><strong>= 100%</strong></div>
+        <p class="permission-sheet-copy">App Detection is required. The other two steps improve reliability and are optional.</p>
+        <div class="permission-steps">
+          <button class="permission-step" id="permission-step-accessibility" type="button">
+            <span class="permission-step-index">1</span><span class="permission-step-copy"><strong>App detection</strong><small>Turn on Smart App Lock + Hide</small></span><span class="permission-step-state" id="permission-step-accessibility-state">Set up</span>
+          </button>
+          <button class="permission-step" id="permission-step-battery" type="button">
+            <span class="permission-step-index">2</span><span class="permission-step-copy"><strong>Background protection</strong><small>Optional: allow VaultX to stay active</small></span><span class="permission-step-state" id="permission-step-battery-state">Optional</span>
+          </button>
+          <button class="permission-step" id="permission-step-usage" type="button">
+            <span class="permission-step-index">3</span><span class="permission-step-copy"><strong>Usage access</strong><small>Optional detection backup</small></span><span class="permission-step-state" id="permission-step-usage-state">Optional</span>
+          </button>
+        </div>
+        <button class="permission-sheet-done" id="permission-sheet-done" type="button">Continue</button>
+      </section>
+    </div>
+
+    <!-- Intruder Log Modal -->
+    <div class="modal-overlay" id="modal-intruder" style="display:none">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title"><span>📸</span> Intruder Selfie Log</div>
+          <button class="modal-close" id="btn-close-intruder">✕</button>
+        </div>
+        <label class="settings-row" style="margin:0 16px 10px"><span><strong>Keep captures for</strong><small>Older encrypted photos delete automatically</small></span><select class="settings-select" id="s-intruder-retention"><option value="30">30 days</option><option value="60">60 days</option><option value="120">120 days</option></select></label>
+        <div class="modal-body">
+          <p class="modal-desc">Photos captured silently upon wrong passcode attempts.</p>
+          <div class="intruder-list" id="intruder-list-items">
+            <div class="intruder-item">
+              <div class="intruder-avatar">👤</div>
+              <div class="intruder-info">
+                <strong>Unknown Intruder</strong>
+                <span>Wrong PIN (3× attempts) · Instagram</span>
+                <span class="intruder-time">Today, 2:14 AM</span>
+              </div>
+              <span class="badge-red" style="padding:3px 7px;font-size:.6rem">Snapped 📸</span>
+            </div>
+            <div class="intruder-item">
+              <div class="intruder-avatar">👤</div>
+              <div class="intruder-info">
+                <strong>Unknown Intruder</strong>
+                <span>Wrong Pattern (2× attempts) · Gallery</span>
+                <span class="intruder-time">Yesterday, 11:42 PM</span>
+              </div>
+              <span class="badge-red" style="padding:3px 7px;font-size:.6rem">Snapped 📸</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-primary btn-red" id="btn-clear-intruders" style="width:100%">Clear Log</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div><!-- /#app -->
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav" style="display:none">
+    <button class="bn-btn" id="bn-home" data-tab="screen-features">
+      <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bn-btn" id="bn-vault" data-tab="screen-vault-home">
+      <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Vault</span>
+      <div class="bn-badge" id="bn-vault-badge" style="display:none">0</div>
+    </button>
+    <button class="bn-btn" id="bn-settings-nav" data-tab="screen-settings">
+      <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="phone-home-bar"></div>
+  <div class="phone-glow"></div>
+</div><!-- /.phone-frame -->
+
+<div class="desktop-label" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%)">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  VaultX &nbsp;•&nbsp; Smart App Lock + Hide
+</div>
+
+<script src="app.js?v=10"></script>
+</body>
+</html>

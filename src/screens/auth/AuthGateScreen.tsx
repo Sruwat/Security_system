@@ -51,7 +51,7 @@ function UnlockGlyph() {
 
 export function AuthGateScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const insets = useSafeAreaInsets();
   const {width, height} = useWindowDimensions();
   const [pin, setPin] = React.useState('');
@@ -257,7 +257,7 @@ export function AuthGateScreen() {
   }, [activeAuthMethod, attempts, cooldownRemaining, finishAuthentication, manualValue]);
 
   return (
-    <FigmaPage variant="dark">
+    <FigmaPage variant="light">
       <ScrollView
         contentContainerStyle={[
           styles.fill,
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     lineHeight: 15,
   },
   primaryKey: {
-    backgroundColor: figmaPalette.dark.accent,
+    backgroundColor: figmaPalette.light.accent,
     borderColor: 'transparent',
   },
   manualCard: {

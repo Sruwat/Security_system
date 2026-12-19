@@ -11,7 +11,7 @@ type RemoveAppProps = NativeStackScreenProps<RootStackParamList, 'RemoveApp'>;
 export function RemoveAppScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RemoveAppProps['route']>();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const {app} = route.params;
   const [removing, setRemoving] = React.useState(false);
 
@@ -27,7 +27,7 @@ export function RemoveAppScreen() {
   }, [app.label, app.packageName, navigation]);
 
   return (
-    <FigmaInnerLayout variant="dark" title="Remove Protection" onBackPress={() => navigation.goBack()}>
+    <FigmaInnerLayout variant="light" title="Remove Protection" onBackPress={() => navigation.goBack()}>
       <View style={styles.fill}>
         <Text style={[styles.subtitle, {color: palette.textSecondary}]}>Remove {app.label} from your protected apps list?</Text>
 
@@ -39,8 +39,8 @@ export function RemoveAppScreen() {
         </View>
 
         <View style={styles.actions}>
-          <FigmaActionButton variant="dark" label={removing ? 'Removing...' : 'Remove Protection'} onPress={() => void confirmRemove()} />
-          <FigmaActionButton variant="dark" label="Cancel" tone="secondary" onPress={() => navigation.goBack()} />
+          <FigmaActionButton variant="light" label={removing ? 'Removing...' : 'Remove Protection'} onPress={() => void confirmRemove()} />
+          <FigmaActionButton variant="light" label="Cancel" tone="secondary" onPress={() => navigation.goBack()} />
         </View>
 
         <Text style={styles.warning}>This action removes the stored protection for this app.</Text>

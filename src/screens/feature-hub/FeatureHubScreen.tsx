@@ -22,7 +22,7 @@ type FeatureCard = {
 export function FeatureHubScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const insets = useSafeAreaInsets();
-  const palette = figmaPalette.dark;
+  const palette = figmaPalette.light;
   const [protectedCount, setProtectedCount] = React.useState(0);
 
   useFocusEffect(
@@ -44,50 +44,50 @@ export function FeatureHubScreen() {
       title: 'App Hide',
       subtitle: 'Disguise with a fake icon + secret entry',
       badge: 'Clock · Calendar · Calc',
-      icon: '◉̸',
+      icon: '🙈',
       index: '01',
       accent: '#60A5FA',
-      border: '#31598F',
-      surface: '#111C34',
+      border: '#E2E8F0',
+      surface: '#FFFFFF',
       action: () => navigation.navigate('SecretEntry', {flow: 'APP_HIDE'}),
     },
     {
       title: 'Smart Hide',
       subtitle: 'Gesture-triggered instant disappear',
       badge: 'Triple Tap · Shake · More',
-      icon: '✦',
+      icon: '👻',
       index: '02',
       accent: '#34D399',
-      border: '#2A7868',
-      surface: '#0F211F',
+      border: '#E2E8F0',
+      surface: '#FFFFFF',
       action: () => navigation.navigate('SecretEntry', {flow: 'SMART_HIDE'}),
     },
     {
       title: 'App Lock',
       subtitle: 'Lock apps with PIN, password or pattern',
       badge: 'PIN · Pattern · Bio',
-      icon: '▣',
+      icon: '🔐',
       index: '03',
       accent: '#FB7185',
-      border: '#85344A',
-      surface: '#25131D',
+      border: '#E2E8F0',
+      surface: '#FFFFFF',
       action: () => navigation.navigate('PrimaryLock', {flow: 'APP_LOCK'}),
     },
     {
       title: 'Lock + Hide',
       subtitle: 'Ultimate protection - lock and hide combined',
-      badge: 'Step 1->2 Combined',
-      icon: '⬡',
+      badge: 'Step 1→2 Combined',
+      icon: '⚡',
       index: '04',
       accent: '#C084FC',
-      border: '#62428D',
-      surface: '#1C1532',
+      border: '#E2E8F0',
+      surface: '#FFFFFF',
       action: () => navigation.navigate('SecretEntry', {flow: 'LOCK_HIDE'}),
     },
   ];
 
   return (
-    <FigmaPage variant="dark" style={styles.page}>
+    <FigmaPage variant="light" style={styles.page}>
       <ScrollView
         contentContainerStyle={[styles.content, {paddingBottom: 104 + insets.bottom}]}
         showsVerticalScrollIndicator={false}>
@@ -157,7 +157,7 @@ export function FeatureHubScreen() {
 
       <View style={[styles.bottomDock, {bottom: insets.bottom + 10}]}>
         <FigmaBottomNav
-          variant="dark"
+          variant="light"
           active="launcher"
           onLauncherPress={() => navigation.navigate('FeatureHub')}
           onDashboardPress={() => navigation.navigate('Vault')}
@@ -176,16 +176,16 @@ const styles = StyleSheet.create({
   brandBlock: {flexDirection: 'row', alignItems: 'center', gap: 9},
   brandDot: {width: 9, height: 9, borderRadius: 99, backgroundColor: '#818CF8', shadowColor: '#818CF8', shadowOpacity: 0.8, shadowRadius: 8, elevation: 4},
   brand: {fontSize: 17, lineHeight: 22, fontWeight: '800', letterSpacing: -0.3},
-  settingsButton: {width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.06)'},
-  settingsGlyph: {color: '#CBD5E1', fontSize: 20, lineHeight: 22},
-  vaultQuickCard: {marginTop: 20, minHeight: 74, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(129,140,248,0.30)', backgroundColor: '#11192E', paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 11},
+  settingsButton: {width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0'},
+  settingsGlyph: {color: '#64748B', fontSize: 20, lineHeight: 22},
+  vaultQuickCard: {marginTop: 20, minHeight: 74, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(99,102,241,0.20)', backgroundColor: '#FFFFFF', paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 11},
   vaultIcon: {width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: '#24234A'},
-  vaultIconText: {fontSize: 22, lineHeight: 24, color: '#A5B4FC'},
+  vaultIconText: {fontSize: 22, lineHeight: 24, color: '#6366F1'},
   vaultCopy: {flex: 1},
   vaultTitle: {fontSize: 15, lineHeight: 19, fontWeight: '800'},
   vaultMeta: {marginTop: 3, fontSize: 11, lineHeight: 15},
-  openPill: {height: 30, borderRadius: 15, paddingHorizontal: 11, justifyContent: 'center', backgroundColor: 'rgba(129,140,248,0.14)', borderWidth: 1, borderColor: 'rgba(129,140,248,0.34)'},
-  openText: {fontSize: 10, lineHeight: 13, fontWeight: '800', color: '#A5B4FC'},
+  openPill: {height: 30, borderRadius: 15, paddingHorizontal: 11, justifyContent: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: 'rgba(99,102,241,0.30)'},
+  openText: {fontSize: 10, lineHeight: 13, fontWeight: '800', color: '#4F46E5'},
   intro: {marginTop: 26},
   title: {fontSize: 25, lineHeight: 30, fontWeight: '800', letterSpacing: -0.6},
   subtitle: {marginTop: 5, fontSize: 12, lineHeight: 17},

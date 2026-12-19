@@ -4,7 +4,7 @@ import {localDataRepository} from '../storage/LocalDataRepository';
 import type {FigmaVariant} from '../components/FigmaKit';
 
 export function useAppVariant(): FigmaVariant {
-  const [variant, setVariant] = React.useState<FigmaVariant>('dark');
+  const [variant, setVariant] = React.useState<FigmaVariant>('light');
 
   React.useEffect(() => {
     const syncVariant = async () => {

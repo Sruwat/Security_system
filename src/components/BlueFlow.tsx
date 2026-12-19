@@ -35,7 +35,7 @@ export function BlueFlowPage(props: {
   );
 
   return (
-    <FigmaPage variant="dark" style={[styles.page, props.pageStyle]}>
+    <FigmaPage variant="light" style={[styles.page, props.pageStyle]}>
       <View pointerEvents="none" style={styles.backgroundWrap}>
         <View style={styles.topGlow} />
         <View style={styles.bottomGlow} />

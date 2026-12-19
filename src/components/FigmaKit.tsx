@@ -7,14 +7,14 @@ export type FigmaVariant = 'light' | 'dark';
 
 export const figmaPalette = {
   light: {
-    background: '#EEF4FF',
+    background: '#F8FAFC',
     surface: '#FFFFFF',
-    surfaceElevated: '#E3EEFF',
+    surfaceElevated: '#F1F5F9',
     textPrimary: '#0F172A',
-    textSecondary: '#526581',
-    accent: '#2563EB',
-    accentSoft: '#DCEBFF',
-    border: '#C6D8F7',
+    textSecondary: '#64748B',
+    accent: '#6366F1',
+    accentSoft: '#EEF2FF',
+    border: '#E2E8F0',
   },
   dark: {
     background: '#0A0F1D',
@@ -487,7 +487,7 @@ const styles = StyleSheet.create({
   },
   bottomNav: {
     height: 64,
-    borderRadius: 24,
+    borderRadius: 18,
     borderWidth: 1,
     marginTop: 18,
     position: 'relative',
@@ -641,7 +641,7 @@ const styles = StyleSheet.create({
     width: 76,
     height: 42,
     top: 11,
-    borderRadius: 19,
+    borderRadius: 18,
   },
   navSlot: {
     width: 76,

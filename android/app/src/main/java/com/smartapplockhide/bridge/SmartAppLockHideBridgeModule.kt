@@ -532,7 +532,11 @@ class SmartAppLockHideBridgeModule(private val context: ReactApplicationContext)
       context.contentResolver,
       Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
     ) ?: return false
-    return enabledServices.split(':').any { it.equals(expectedService, ignoreCase = true) }
+    return enabledServices.split(':').any { service ->
+      service.equals(expectedService, ignoreCase = true) ||
+        service.endsWith("/${ForegroundProtectionAccessibilityService::class.java.name}", ignoreCase = true) ||
+        service.contains(ForegroundProtectionAccessibilityService::class.java.simpleName, ignoreCase = true)
+    }
   }
 
   private fun isIgnoringBatteryOptimizations(): Boolean {

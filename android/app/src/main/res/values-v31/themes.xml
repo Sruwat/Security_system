@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmartAppLockHide" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/vaultx_launch_background</item>
+        <item name="android:windowSplashScreenBackground">#A8E1FA</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/vaultx_launch_mark</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:colorAccent">#178BD1</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

@@ -3,6 +3,7 @@ import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {FigmaBottomNav, FigmaRootLayout, figmaPalette} from '../../components/FigmaKit';
+import {useAppVariant} from '../../hooks/useAppVariant';
 import type {RootStackParamList} from '../../navigation/routes';
 import {usePrimaryDrawer} from '../../navigation/usePrimaryDrawer';
 import {nativeBridge} from '../../native';
@@ -13,7 +14,7 @@ import type {AppProtection, AppSettings, PermissionStatus} from '../../types/dom
 function GroupCard(props: {
   title: string;
   rows: Array<{title: string; subtitle: string; onPress: () => void}>;
-  palette: typeof figmaPalette.dark;
+  palette: (typeof figmaPalette)[keyof typeof figmaPalette];
 }) {
   return (
     <View style={[styles.groupCard, {backgroundColor: props.palette.surface, borderColor: props.palette.border}]}>
@@ -35,7 +36,8 @@ function GroupCard(props: {
 
 export function SettingsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const palette = figmaPalette.dark;
+  const variant = useAppVariant();
+  const palette = figmaPalette[variant];
   const {drawerOpen, openDrawer, closeDrawer, drawerDestinations} = usePrimaryDrawer();
   const [settings, setSettings] = React.useState<AppSettings | null>(null);
   const [protectedApps, setProtectedApps] = React.useState<AppProtection[]>([]);
@@ -57,7 +59,7 @@ export function SettingsScreen() {
   if (!settings) {
     return (
       <FigmaRootLayout
-        variant="dark"
+        variant={variant}
         title="Settings"
         drawerTitle="VaultX"
         drawerOpen={drawerOpen}
@@ -80,7 +82,7 @@ export function SettingsScreen() {
 
   return (
     <FigmaRootLayout
-      variant="dark"
+      variant={variant}
       title="Settings"
       drawerTitle="VaultX"
       drawerOpen={drawerOpen}
@@ -91,7 +93,7 @@ export function SettingsScreen() {
       headerDotColor="#818CF8"
       bottomNav={
         <FigmaBottomNav
-          variant="dark"
+          variant={variant}
           active="settings"
           onLauncherPress={() => navigation.navigate('FeatureHub')}
           onDashboardPress={() => navigation.navigate('Vault')}
